@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Trắc Nghiệm GDQP-AN Học Phần 2 (203 Câu)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1b365d;
+      --primary-light: #2b548f;
+      --primary-soft: #e8eef7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --warn-border: #fcd34d;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #2a3958;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --primary-soft: #1e2f4d;
+      --success: #4ade80;
+      --success-bg: #113222;
+      --success-border: #166534;
+      --danger: #f87171;
+      --danger-bg: #3b151a;
+      --danger-border: #991b1b;
+      --warn: #fbbf24;
+      --warn-bg: #3a2a10;
+      --warn-border: #92400e;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+    button, select, input {
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    [data-theme="dark"] .topbar {
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .brand small {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(0.97); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-light); filter: none; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-color: rgba(255,255,255,0.24);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.24); filter: none; }
+    .btn-sm { padding: 5px 10px; font-size: 13px; border-radius: 6px; }
+
+    .container {
+      max-width: 1220px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+    .stat-box.danger .stat-val { color: var(--danger); }
+    .stat-box.warn .stat-val { color: var(--warn); }
+    .stat-box.success .stat-val { color: var(--success); }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.15s;
+    }
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .topic-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .topic-item:hover { border-color: var(--primary); }
+    .topic-item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .field select, .field input[type="number"], .field input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .check-row label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .timer-pill.low { background: var(--danger-bg); color: var(--danger); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .q-topic-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: var(--text);
+      user-select: text;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.45;
+      transition: all 0.14s;
+      user-select: text;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--primary);
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .opt-btn.correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    .note-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Navigator sidebar */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-dot {
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-dot.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+    .nav-dot.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .nav-dot.correct { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .nav-dot.wrong { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .nav-dot.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    /* Bank / Search view */
+    .bank-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .bank-opts {
+      margin: 8px 0 0;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+    }
+    @media (max-width: 700px) {
+      .bank-opts { grid-template-columns: 1fr; }
+    }
+    .bank-opt {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-size: 14px;
+    }
+    .bank-opt.is-ans {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Result summary */
+    .score-circle {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .score-circle strong { font-size: 32px; color: var(--primary); line-height: 1; }
+    .score-circle span { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); font-size: 13.5px; }
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="goHome()">
+      <span>🛡️</span>
+      <div>
+        Trắc Nghiệm GDQP-AN – Học Phần 2
+        <small>Trọn bộ 6 chuyên đề • 203 câu hỏi (Offline &amp; Có thể sao chép)</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost btn-sm" onclick="copyWholeWebCode()" title="Sao chép toàn bộ mã HTML của trang web này">📋 Copy mã Web</button>
+      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" id="themeBtn">🌙 Tối</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="viewHome">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Tổng ngân hàng</div>
+          <div class="stat-val" id="statTotal">203</div>
+        </div>
+        <div class="stat-box success">
+          <div class="stat-label">Đã trả lời đúng</div>
+          <div class="stat-val" id="statMastered">0</div>
+        </div>
+        <div class="stat-box danger">
+          <div class="stat-label">Câu làm sai cần ôn</div>
+          <div class="stat-val" id="statWrong">0</div>
+        </div>
+        <div class="stat-box warn">
+          <div class="stat-label">Câu đã đánh dấu ★</div>
+          <div class="stat-val" id="statFlagged">0</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="setup" onclick="switchHomeTab('setup')">🎯 Luyện thi &amp; Làm bài</button>
+        <button class="tab" data-tab="bank" onclick="switchHomeTab('bank')">📚 Tra cứu &amp; Sao chép câu hỏi</button>
+        <button class="tab" data-tab="export" onclick="switchHomeTab('export')">📋 Sao chép mã nguồn / Đề</button>
+      </div>
+
+      <!-- TAB 1: QUIZ SETUP -->
+      <div id="tabSetup">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+              <h2 style="margin:0; font-size:18px;">1. Chọn phạm vi câu hỏi</h2>
+              <div class="muted">Đã chọn: <strong id="selectedCountLabel">203</strong> câu hỏi</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="selectPreset('all')">Chọn tất cả (203)</button>
+              <button class="btn btn-sm" onclick="selectPreset('cd1_3')">Chuyên đề 1 – 3 (100)</button>
+              <button class="btn btn-sm" onclick="selectPreset('cd4_6')">Chuyên đề 4 – 6 (103)</button>
+              <button class="btn btn-sm" onclick="selectPreset('none')">Bỏ chọn</button>
+            </div>
+          </div>
+          <div class="grid-2" id="topicSelectorGrid"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 6px; font-size:18px;">2. Cài đặt chế độ làm bài</h2>
+          <div class="config-grid">
+            <div class="field">
+              <label for="modeSelect">Chế độ</label>
+              <select id="modeSelect">
+                <option value="practice">📖 Ôn tập (chọn xong hiện đáp án đúng/sai ngay)</option>
+                <option value="exam">⏱️ Thi thử (nộp bài mới chấm điểm &amp; xem đáp án)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="countSelect">Số lượng câu làm</label>
+              <select id="countSelect">
+                <option value="all">Toàn bộ câu trong phạm vi đã chọn</option>
+                <option value="20">Ngẫu nhiên 20 câu</option>
+                <option value="30">Ngẫu nhiên 30 câu</option>
+                <option value="40">Ngẫu nhiên 40 câu</option>
+                <option value="50">Ngẫu nhiên 50 câu</option>
+                <option value="60">Ngẫu nhiên 60 câu</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="timeSelect">Thời gian (chế độ Thi thử)</label>
+              <select id="timeSelect">
+                <option value="0">Không giới hạn thời gian</option>
+                <option value="15">15 phút</option>
+                <option value="30">30 phút</option>
+                <option value="45" selected>45 phút</option>
+                <option value="60">60 phút</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label><input type="checkbox" id="chkShuffleQ" checked /> Trộn thứ tự câu hỏi</label>
+            <label><input type="checkbox" id="chkShuffleOpt" checked /> Trộn đáp án A/B/C/D (tự động giữ nguyên các câu có "Cả A và B / Tất cả các đáp án trên")</label>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-primary" style="padding:11px 22px; font-size:15px;" onclick="startQuizFromSelection()">🚀 Bắt đầu làm bài</button>
+            <button class="btn" onclick="startSpecialQuiz('wrong')" id="btnRetryWrong">🔁 Ôn lại câu làm sai (0)</button>
+            <button class="btn" onclick="startSpecialQuiz('flagged')" id="btnRetryFlagged">★ Ôn câu đã đánh dấu (0)</button>
+            <button class="btn btn-sm" style="margin-left:auto;" onclick="resetProgress()">🗑️ Xóa lịch sử học</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BANK & SEARCH -->
+      <div id="tabBank" class="hidden">
+        <div class="card">
+          <div class="config-grid" style="margin-top:0;">
+            <div class="field">
+              <label for="bankSearch">Tìm kiếm câu hỏi / đáp án</label>
+              <input type="text" id="bankSearch" placeholder="Nhập từ khóa (vd: Diễn biến hòa bình, Nghị định 168, Tây Nam Bộ...)" oninput="renderBank()" />
+            </div>
+            <div class="field">
+              <label for="bankFilterPart">Lọc theo chuyên đề</label>
+              <select id="bankFilterPart" onchange="renderBank()"></select>
+            </div>
+            <div class="field">
+              <label>Hiển thị đáp án</label>
+              <div style="display:flex; gap:8px; padding-top:4px; flex-wrap:wrap;">
+                <button class="btn btn-sm" id="btnToggleBankAns" onclick="toggleBankAnswers()">👁️ Đang hiện đáp án</button>
+                <button class="btn btn-sm" onclick="copyFilteredBank()">📋 Copy kết quả đang lọc</button>
+              </div>
+            </div>
+          </div>
+          <div class="muted" id="bankCountInfo"></div>
+        </div>
+        <div id="bankList"></div>
+      </div>
+
+      <!-- TAB 3: EXPORT & COPY -->
+      <div id="tabExport" class="hidden">
+        <div class="card">
+          <h2 style="margin:0 0 8px; font-size:18px;">Sao chép Web &amp; Bộ câu hỏi</h2>
+          <p class="muted" style="margin-top:0;">
+            Trang web này được đóng gói hoàn toàn trong <strong>1 file HTML duy nhất</strong>, chạy không cần Internet. Bạn có thể sao chép toàn bộ mã nguồn để dán vào Notepad lưu thành <code>.html</code>, đưa lên GitHub Pages / Netlify, hoặc sao chép văn bản câu hỏi để gửi nhóm học.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn btn-primary" onclick="copyWholeWebCode()">📋 Sao chép toàn bộ mã HTML trang web</button>
+            <button class="btn" onclick="downloadSelfHtml()">💾 Tải xuống file .html</button>
+            <button class="btn" onclick="copyAllText('withAns')">📝 Copy toàn bộ 203 câu (kèm đáp án)</button>
+            <button class="btn" onclick="copyAllText('noAns')">📄 Copy toàn bộ 203 câu (chỉ đề, ẩn đáp án)</button>
+            <button class="btn" onclick="copyJsonData()">🧩 Copy dữ liệu JSON (203 câu)</button>
+          </div>
+          <textarea id="exportPreview" readonly rows="10" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:Consolas, monospace; font-size:12.5px;" placeholder="Bấm một nút ở trên để sao chép nhanh hoặc xem trước nội dung tại đây..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-layout">
+        <div>
+          <div class="card">
+            <div class="quiz-header">
+              <div>
+                <strong id="quizTitleLabel" style="font-size:16px;">Đang làm bài</strong>
+                <div class="muted" id="quizProgressLabel">Câu 1 / 20</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span id="timerPill" class="timer-pill hidden">45:00</span>
+                <button class="btn btn-sm" onclick="copyCurrentQuestion()">📋 Copy câu này</button>
+                <button class="btn btn-sm" id="flagBtn" onclick="toggleFlagCurrent()">☆ Đánh dấu</button>
+              </div>
+            </div>
+
+            <div class="q-meta">
+              <span class="q-topic-tag" id="qTopicTag"></span>
+              <span class="muted" id="qOrigNum"></span>
+            </div>
+            <h3 class="q-text" id="qText"></h3>
+            <div class="options-list" id="optionsList"></div>
+            <div class="note-box hidden" id="qNoteBox"></div>
+
+            <div class="quiz-footer">
+              <div style="display:flex; gap:8px;">
+                <button class="btn" id="btnPrev" onclick="stepQuestion(-1)">← Câu trước</button>
+                <button class="btn btn-primary" id="btnNext" onclick="stepQuestion(1)">Câu tiếp →</button>
+              </div>
+              <div class="muted" style="font-size:12px;">
+                Phím tắt: <span class="kbd">A</span>–<span class="kbd">D</span> hoặc <span class="kbd">1</span>–<span class="kbd">4</span> chọn đáp án • <span class="kbd">←</span> <span class="kbd">→</span> chuyển câu • <span class="kbd">F</span> đánh dấu
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong>Danh sách câu hỏi</strong>
+              <span class="badge" id="answeredCountBadge">0/0</span>
+            </div>
+            <div class="nav-grid" id="navGrid"></div>
+            <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-success" id="btnSubmitQuiz" onclick="submitQuiz()">✅ Nộp bài &amp; Chấm điểm</button>
+              <button class="btn" onclick="confirmExitQuiz()">🏠 Về trang chủ</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="viewResult" class="hidden">
+      <div class="card" style="text-align:center;">
+        <div class="score-circle">
+          <strong id="resScore10">0.0</strong>
+          <span>Thang điểm 10</span>
+        </div>
+        <h2 style="margin:0 0 6px;" id="resHeading">Hoàn thành bài làm!</h2>
+        <p class="muted" id="resDetail" style="margin:0 0 18px;"></p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="retryWrongFromCurrent()" id="btnRetrySessionWrong">🔁 Làm lại các câu sai trong bài này</button>
+          <button class="btn" onclick="copySessionWrong()">📋 Copy các câu làm sai</button>
+          <button class="btn" onclick="goHome()">🏠 Chọn đề mới</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="margin:0;">Chi tiết bài làm</h3>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-primary" id="revFilterAll" onclick="renderReview('all')">Tất cả</button>
+            <button class="btn btn-sm" id="revFilterWrong" onclick="renderReview('wrong')">Chỉ câu sai / chưa làm</button>
+            <button class="btn btn-sm" id="revFilterCorrect" onclick="renderReview('correct')">Chỉ câu đúng</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="quizDataScript" type="application/json">[{"id":"hp2","name":"Giáo dục Quốc phòng & An ninh – Học Phần 2 (6 Chuyên đề)","shortName":"Học phần 2","groups":[{"title":"Chuyên đề 1: PHÒNG, CHỐNG CHIẾN LƯỢC \"DIỄN BIẾN HÒA BÌNH\", BẠO LOẠN LẬT ĐỔ CỦA CÁC THẾ LỰC THÙ ĐỊCH ĐỐI VỚI CÁCH MẠNG VIỆT NAM (Câu 1 – 26)","questions":[{"uid":"HP2_G1_1","num":"1","q":"Anh (chị) cho biết hiện nay chủ nghĩa đế quốc và các thế lực thù địch âm mưu chống phá cách mạng nước ta bằng chiến lược gì?","opts":["Chiến lược \"trả đũa ồ ạt\"","Chiến lược \"Diễn biến hòa bình\", bạo loạn lật đổ","Chiến lược \"phản ứng nhanh\"","Chiến lược \"vượt trên ngăn chặn\""],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G1_2","num":"2","q":"Anh (chị) cho biết chiến lược \"Diễn biến hòa bình\" do lực lượng nào tiến hành?","opts":["Chủ nghĩa đế quốc và các thế lực phản động tiến hành","Chủ nghĩa đế quốc đứng đầu là Mỹ và các thế lực phản động tiến hành","Chủ nghĩa đế quốc và các phần tử cơ hội tiến hành","Chủ nghĩa đế quốc và các phần tử quá khích tiến hành"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G1_3","num":"3","q":"Anh (Chị) cho biết đối tượng chiến lược \"Diễn biến hòa bình\" là những nước nào?","opts":["Các nước xã hội chủ nghĩa","Các nước tiến bộ","Các nước xã hội chủ nghĩa và các nước tiến bộ","Các nước đối lập về chính trị đối với CNĐQ"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G1_4","num":"4","q":"Anh (Chị) cho biết biện pháp chủ yếu của chiến lược \"Diễn biến hòa bình\" là gì?","opts":["Không sử dụng chiến tranh.","Răn đe quân sự, kết hợp với lật đổ","Sử dụng các thủ đoạn chống phá về: Kinh tế, chính trị, tư tưởng, văn hóa, xã hội, đối ngoại, an ninh.","Phi quân sự"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G1_5","num":"5","q":"Anh (Chị) cho biết nội dung chủ yếu của chiến lược \"Diễn biến hòa bình\" chống phá XHCN là gì?","opts":["Sử dụng mọi thủ đoạn phi quân sự.","Kích động các mâu thuẫn trong xã hội, tạo ra các lực lượng chính trị đối lập.","Coi trọng khích lệ lối sống tư sản và từng bước làm phai nhạt mục tiêu, lý tưởng xã hội chủ nghĩa ở một bộ phận giới trẻ.","Tất cả các đáp án trên"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G1_6","num":"6","q":"Anh (Chị) cho biết sự hình thành và phát triển của chiến lược \"Diễn biến hòa bình\" qua mấy giai đoạn?","opts":["2","3","4","5"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G1_7","num":"7","q":"Anh (Chị) cho biết mốc thời gian ra đời của chiến lược \"Diễn biến hòa bình\"?","opts":["Tháng 10/1946","Tháng 12/1946","Tháng 10/1947","Tháng 12/1947"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G1_8","num":"8","q":"Anh (Chị) cho biết ai là người đầu tiên đề xuất chiến lược \"Diễn biến hòa bình\"?","opts":["Kennan","Harry Truman","Eisenhower","Nixon"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G1_9","num":"9","q":"Anh (Chị) cho biết mốc thời gian nào Mỹ tuyên bố bình thường hóa quan hệ Việt Nam để sử dụng \"Diễn biến hòa bình\" chống phá cách mạng Việt Nam?","opts":["Ngày 11/6/1995","Ngày 11/7/1995","Ngày 11/8/1995","Ngày 11/9/1995"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G1_10","num":"10","q":"Anh (Chị) cho biết hiện nay CNĐQ xác định nước nào là trọng điểm chống phá của chiến lược \"Diễn biến hòa bình\"?","opts":["Trung Quốc","Triều Tiên","Cuba","Việt Nam"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G1_11","num":"11","q":"Anh (Chị) cho biết hiện nay CNĐQ xác định chống phá trên lĩnh vực nào là ngòi nổ của chiến lược \"Diễn biến hòa bình\" chống phá cách mạng Việt Nam?","opts":["Chính trị","Kinh tế","Ngoại giao","Dân tộc, tôn giáo"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G1_12","num":"12","q":"Anh (chị) cho biết mục tiêu của các thế lực thù địch thực hiện \"Diễn biến hòa bình\", bạo loạn lật đổ ở Việt Nam là gì?","opts":["Thực hiện âm mưu xóa bỏ vai trò lãnh đạo của Đảng, xóa bỏ chế độ XHCN, đưa nước ta theo con đường CNTB và lệ thuộc vào CNĐQ","Chi phối về kinh tế và buộc ta lệ thuộc vào chúng.","Lôi kéo Việt Nam đi theo chúng và chuyển hóa theo quỹ đạo của chủ nghĩa tư bản","Xóa bỏ nền văn hóa tiên tiến, đậm đà bản sắc dân tộc."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G1_13","num":"13","q":"Anh (chị) cho biết âm mưu \"Diễn biến hòa bình\" xác định tiến công trên lĩnh vực nào là \"mũi đột phá\" và là nội dung trọng yếu, là vũ khí lợi hại nhất?","opts":["Kinh tế","Chính trị","Tư tưởng - văn hóa","Quốc phòng - An ninh"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G1_14","num":"14","q":"Anh (chị) cho biết một trong những nội dung kẻ thù lợi dụng để chống phá cách mạng Việt Nam về vấn đề dân tộc là gì?","opts":["Lợi dụng các mâu thuẫn nội bộ trong đồng bào dân tộc để kích động bạo loạn","Lợi dụng những khó khăn ở vùng đồng bào dân tộc ít người và những tồn tại do lịch sử để lại.","Lợi dụng các mâu thuẫn giữa các dân tộc do nhiều nguyên nhân gây ra.","Lợi dụng các hủ tục lạc hậu của đồng bào dân tộc để kích động."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G1_15","num":"15","q":"Anh (chị) cho biết nội dung nào sau đây nằm trong âm mưu \"Diễn biến hòa bình\" trên lĩnh vực tư tưởng - văn hóa chống phá Việt Nam của các lực lượng thù địch?","opts":["Xóa bỏ chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh, phá vỡ nền tảng tư tưởng của Đảng Cộng sản Việt Nam và của toàn xã hội ta.","Truyền bá tư tưởng tư sản vào các tầng lớp nhân dân.","Thực hiện \"xâm nhập\" về văn hóa, làm mất bản sắc dân tộc của nền văn hóa Việt Nam, làm phai mờ các giá trị văn hóa truyền thống và cách mạng, gieo rắc văn hóa tư sản phản động, suy đồi.","Tất cả các nội dung trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G1_16","num":"16","q":"Anh (chị) cho biết quan điểm chỉ đạo phòng chống chiến lược \"Diễn biến hòa bình\" của Đảng và Nhà nước ta gồm mấy nội dung?","opts":["3","4","5","6"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G1_17","num":"17","q":"Anh (chị) cho biết phương châm tiến hành xử lý khi có bạo loạn diễn ra là gì?","opts":["Linh hoạt, khôn khéo, đúng đối tượng. Sử dụng lực lượng và phương pháp đấu tranh phù hợp không để lan rộng, kéo dài","Kiên quyết, mềm dẻo, đúng đối tượng, không để lan rộng, kéo dài","Nhanh gọn, kiên quyết, triệt để, đúng đối tượng, không để lan rộng, kéo dài","Chủ động, kiên quyết, khôn khéo xử lý tình huống và giải quyết hậu quả khi có bạo loạn xảy ra, giải quyết các vụ gây rối không để phát triển thành bạo loạn."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G1_18","num":"18","q":"Anh (chị) cho biết các hình thức bạo loạn lật đổ gồm những hình thức nào?","opts":["Bạo loạn chính trị; bạo loạn quân sự.","Bạo loạn chính trị; bạo loạn vũ trang; bạo loạn quân sự.","Bạo loạn chính trị; bạo loạn vũ trang; Kết hợp bạo loạn chính trị với bạo loạn vũ trang.","Bạo loạn chính trị; bạo loạn vũ trang."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G1_19","num":"19","q":"Anh (chị) chọn nội dung sai trong những giải pháp phòng chống chiến lược \"Diễn biến hòa bình\", bạo loạn lật đổ dưới đây?","opts":["Nâng cao nhận thức về âm mưu thủ đoạn của các thế lực thù địch, nắm chắc mọi diễn biến không để bị động bất ngờ.","Xây dựng phương án không để các thế lực thù địch chủ động chống phá.","Xây dựng ý thức bảo vệ Tổ quốc cho toàn dân.","Chăm lo xây dựng lực lượng vũ trang địa phương vững mạnh."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G1_20","num":"20","q":"Anh (chị) cho biết nguyên tắc xử lý khi có bạo loạn diễn ra là gì?","opts":["Nhanh gọn, kiên quyết, linh hoạt, đúng đối tượng. Sử dụng lực lượng và phương pháp đấu tranh phù hợp không để lan rộng, kéo dài","Nhanh gọn, kiên quyết, triệt để, đúng đối tượng, không để lan rộng, kéo dài","Linh hoạt, khôn khéo, đúng đối tượng. Sử dụng lực lượng và phương pháp đấu tranh phù hợp không để lan rộng, kéo dài","Kiên quyết, mềm dẻo, đúng đối tượng, không để lan rộng, kéo dài"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G1_21","num":"21","q":"Anh (chị) cho biết \"Tự diễn biến\", \"tự chuyển hóa\" về tư tưởng chính trị là gì?","opts":["Là sự giảm dần niềm tin vào chân lý, tính đúng đắn của chủ nghĩa Mác - Lênin, của Đảng Cộng sản Việt Nam.","Là hiện tượng sùng bái tư tưởng đạo đức, lối sống tư sản.","Đáp án A và B.","Là những thay đổi theo hướng phủ định của những tư tưởng, quan điểm pháp quyền của chế độ xã hội chủ nghĩa."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G1_22","num":"22","q":"Anh (chị) cho biết nội dung nào sau đây nằm trong âm mưu \"Diễn biến hòa bình\" trên lĩnh vực tư tưởng - văn hóa chống phá Việt Nam của các lực lượng thù địch?","opts":["Xóa bỏ chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh, phá vỡ nền tảng tư tưởng của Đảng Cộng sản Việt Nam và của toàn xã hội ta.","Truyền bá tư tưởng tư sản vào các tầng lớp nhân dân.","Thực hiện \"xâm nhập\" về văn hóa, làm mất bản sắc dân tộc của nền văn hóa Việt Nam, làm phai mờ các giá trị văn hóa truyền thống và cách mạng, gieo rắc văn hóa tư sản phản động, suy đồi.","Tất cả các nội dung trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G1_23","num":"23","q":"Anh (chị) cho biết trên địa bàn Tây Nam Bộ, các thế lực phản động muốn dựng nên Nhà nước gì?","opts":["Nhà nước Chăm Pa.","Nhà nước H'Mông.","Nhà nước Cộng hòa Đề-ga.","Nhà nước Khơmer Crôm."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G1_24","num":"24","q":"Anh (chị) cho biết hình thức nào là hình thức đấu tranh phòng chống bạo loạn lật đổ?","opts":["Đấu tranh chính trị; Đấu tranh quân sự; Đấu tranh kinh tế; Đấu tranh ngoại giao.","Đấu tranh chính trị; Đấu tranh vũ trang; Đấu tranh kinh tế; Đấu tranh ngoại giao.","Đấu tranh chính trị; Đấu tranh quân sự; Đấu tranh kinh tế - xã hội; Đấu tranh ngoại giao.","Đấu tranh chính trị - tư tưởng; Đấu tranh quân sự; Đấu tranh kinh tế; Đấu tranh ngoại giao."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G1_25","num":"25","q":"Anh (chị) cho biết quan điểm tư tưởng chỉ đạo phòng chống bạo loạn lật đổ?","opts":["Phát huy sức mạnh tổng hợp của toàn dân, của cả hệ thống chính trị, đấu tranh toàn diện với các thế lực thù địch.","Khi xảy ra bạo loạn lật đổ, phải sử dụng các biện pháp đấu tranh tổng hợp, giải quyết nhanh gọn, kiên quyết, linh hoạt, đúng đối tượng, không để kéo dài, lan rộng.","Đổi mới tư duy đối ngoại để theo kịp sự phát triển mau lẹ của tình hình thế giới.","Tham gia củng cố cơ sở chính trị, vận động quần chúng."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G1_26","num":"26","q":"Anh (chị) cho biết quan điểm tư tưởng chỉ đạo phòng chống bạo loạn lật đổ?","opts":["Xây dựng quân đội nhân dân và công an nhân dân: cách mạng, chính quy, tinh nhuệ, từng bước hiện đại.","Chủ động phòng ngừa không để xảy ra bạo loạn là cách tốt nhất.","Cần có sự phối hợp chặt chẽ giữa các lực lượng trên địa bàn để nắm chắc và đánh giá đúng tình hình, phân biệt và chủ động giải quyết kịp thời các mâu thuẫn nội bộ, mâu thuẫn địch, ta.","Phát huy sức mạnh tổng hợp của toàn dân, của cả hệ thống chính trị, đấu tranh toàn diện với các thế lực thù địch."],"ans":1,"note":"","lockOpts":false}]},{"title":"Chuyên đề 2: MỘT SỐ NỘI DUNG CƠ BẢN VỀ DÂN TỘC, TÔN GIÁO VÀ ĐẤU TRANH PHÒNG CHỐNG ĐỊCH LỢI DỤNG VẤN ĐỀ DÂN TỘC, TÔN GIÁO CHỐNG PHÁ CÁCH MẠNG VIỆT NAM (Câu 27 – 51)","questions":[{"uid":"HP2_G2_27","num":"27","q":"Anh (Chị) tìm cụm từ còn thiếu trong dấu 3 chấm: \"Dân tộc là ... hình thành trong lịch sử, tạo lập một quốc gia, trên cơ sở cộng đồng bền vững về: Lãnh thổ quốc gia, kinh tế, ngôn ngữ, truyền thống, văn hóa, đặc điểm tâm lý, ý thức về dân tộc và tên gọi của dân tộc.\"","opts":["Tộc người ổn định.","Tập thể cộng đồng người ổn định.","Tên gọi của mỗi quốc gia.","Cộng đồng người ổn định."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G2_28","num":"28","q":"Anh (Chị) tìm cụm từ còn thiếu trong dấu 3 chấm: \"Dân tộc là cộng đồng ổn định, hình thành trong lịch sử, tạo lập một quốc gia, trên cơ sở cộng đồng bền vững về ..., truyền thống, văn hóa, đặc điểm tâm lý, ý thức về dân tộc và tên gọi của dân tộc.\"","opts":["Lãnh thổ quốc gia, kinh tế, ngôn ngữ.","Tập thể cộng đồng người ổn định.","Tên gọi của mỗi quốc gia.","Cộng đồng người ổn định."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G2_29","num":"29","q":"Anh (Chị) cho biết nội dung nào dưới đây nói về quyền bình đẳng của các dân tộc về văn hóa?","opts":["Các dân tộc có nghĩa vụ phải sử dụng tiếng nói, chữ viết của mình.","Các dân tộc có quyền dùng tiếng nói, chữ viết của mình.","Các dân tộc có quyền duy trì mọi phong tục, tập quán của dân tộc mình.","Các dân tộc không được duy trì những lễ hội riêng của dân tộc mình."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G2_30","num":"30","q":"Anh (Chị) cho biết quan điểm Chủ nghĩa Mác - Lênin về vấn đề dân tộc?","opts":["Vấn đề dân tộc là vấn đề chiến lược của cách mạng XHCN.","Vấn đề dân tộc phải gắn chặt với vấn đề giai cấp.","Giải quyết vấn đề dân tộc vừa là mục tiêu, vừa là động lực của cách mạng xã hội chủ nghĩa.","Tất cả các đáp án trên"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G2_31","num":"31","q":"Anh (Chị) tìm cụm từ còn thiếu trong dấu 3 chấm: \"Giải quyết vấn đề dân tộc thực chất là xác lập ... giữa các dân tộc trong một quốc gia, giữa các quốc gia dân tộc trên các lĩnh vực kinh tế, chính trị, văn hóa, xã hội.\"","opts":["Quan hệ công bằng, bình đẳng.","Quan hệ bình đẳng, dân chủ.","Quan hệ công bằng, dân chủ.","Quan hệ bình đẳng, dân chủ, đoàn kết."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G2_32","num":"32","q":"Anh (Chị) cho biết mục tiêu xây dựng mối quan hệ tốt đẹp giữa các dân tộc theo tư tưởng của Chủ tịch Hồ Chí Minh là:","opts":["Bình đẳng, đoàn kết, tôn trọng và giúp đỡ nhau cùng phát triển đi lên con đường ấm no, hạnh phúc.","Xây dựng tinh thần đoàn kết, tôn trọng và giúp đỡ nhau cùng phát triển đi lên con đường ấm no, hạnh phúc.","Tương trợ, đoàn kết giúp đỡ nhau cùng phát triển đi lên con đường ấm no, hạnh phúc.","Xây dựng tinh thần đoàn kết, bình đẳng, tôn trọng và giúp đỡ nhau cùng phát triển đi lên con đường ấm no, hạnh phúc."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G2_33","num":"33","q":"Anh (Chị) cho biết nội dung nào thể hiện nét đặc trưng của dân tộc Việt Nam?","opts":["Các dân tộc sinh sống trên một quốc gia độc lập.","Các dân tộc ở Việt Nam có chung nền văn hóa.","Các dân tộc có quy mô dân số và trình độ phát triển không đều.","Các dân tộc bố trí tập trung."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G2_34","num":"34","q":"Anh (Chị) tìm cụm từ còn thiếu trong dấu 3 chấm về quan điểm, chính sách dân tộc của Đảng, Nhà nước ta hiện nay: \"Thực hiện chính sách ... giữa các dân tộc, tạo mọi điều kiện để các dân tộc phát triển đi lên con đường văn minh, tiến bộ, gắn bó mật thiết với sự phát triển chung của cộng đồng các dân tộc Việt Nam\".","opts":["Dân chủ, bình đẳng, đoàn kết, tương trợ.","Bình đẳng, đoàn kết, tương trợ.","Bình đẳng, đoàn kết, giúp đỡ, tương trợ.","Tất cả các đáp án trên đều đúng."],"ans":1,"note":"","lockOpts":true},{"uid":"HP2_G2_35","num":"35","q":"Anh (Chị) cho biết nước ta hiện nay có bao nhiêu dân tộc?","opts":["51","53","54","55"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G2_36","num":"36","q":"Anh (Chị) cho biết các tính chất đặc trưng của tôn giáo là gì?","opts":["Tính chính trị của tôn giáo.","Tính lịch sử, tính quần chúng, tính chính trị của tôn giáo.","Tính cưỡng bức của tôn giáo.","Tính giai cấp, tính quần chúng, tính chính trị của tôn giáo."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G2_37","num":"37","q":"Anh (Chị) cho biết nội dung cốt lõi của công tác tôn giáo Việt Nam là gì?","opts":["Là công tác vận động quần chúng sống \"tốt đời, đẹp đạo\", góp phần xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.","Vận động quần chúng sống \"kính chúa yêu nước\", góp phần xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.","Vận động quần chúng sống \"phúc âm trong lòng dân tộc\", góp phần xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.","Vận động quần chúng sống \"từ bi, bác ái\", góp phần xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G2_38","num":"38","q":"Anh (Chị) cho biết thủ đoạn lợi dụng vấn đề dân tộc, tôn giáo chống phá cách mạng Việt Nam của các thế lực thù địch là gì?","opts":["Kích động, lôi kéo, chia rẽ.","Rất thâm độc, tinh vi, xảo trá làm cho người ta tin và làm theo.","Trực diện, tinh vi, độc ác.","Dùng chính trị kết hợp với bạo lực."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G2_39","num":"39","q":"Anh (Chị) cho biết nội dung nào là quan điểm của Đảng, Nhà nước ta về vấn đề tôn giáo hiện nay?","opts":["Đồng bào tôn giáo là một bộ phận quan trọng của khối đại đoàn kết toàn dân tộc.","Tôn giáo có những giá trị văn hóa, đạo đức tích cực phù hợp với xã hội mới.","Tôn giáo còn tồn tại lâu dài, còn là nhu cầu tinh thần của một bộ phận nhân dân.","Tất cả đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G2_40","num":"40","q":"Anh (Chị) cho biết có mấy giải pháp cụ thể trong đấu tranh phòng, chống sự lợi dụng vấn đề dân tộc, tôn giáo chống phá cách mạng Việt Nam của các thế lực thù địch?","opts":["4","5","6","7"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G2_41","num":"41","q":"Anh (chị) cho biết nội dung nào sau đây đúng với quan điểm về dân tộc của Đảng ta hiện nay?","opts":["Mỗi dân tộc ở Việt Nam đều có sắc thái văn hóa riêng, góp phần làm nên sự đa dạng, phong phú, thống nhất của văn hóa Việt Nam.","Các dân tộc thiểu số ở Việt Nam cư trú phân tán và xen kẽ trên địa bàn rộng lớn, chủ yếu là miền núi, biên giới, hải đảo.","Các dân tộc thực hiện bình đẳng, đoàn kết, tôn trọng giúp đỡ nhau cùng tiến bộ.","Tất cả đều đúng."],"ans":1,"note":"[Lưu ý: Giữ nguyên theo đề gốc; nội dung này thuộc đặc điểm các dân tộc Việt Nam]","lockOpts":true},{"uid":"HP2_G2_42","num":"42","q":"Anh (chị) cho biết nội dung nào sau đây đúng với chính sách dân tộc của Đảng và Nhà nước ta hiện nay?","opts":["Thực hiện chính sách ưu tiên trong đào tạo, bồi dưỡng cán bộ, trí thức là người dân tộc thiểu số.","Nâng cao đời sống đồng bào các dân tộc thiểu số, giữ gìn và phát huy bản sắc văn hóa các dân tộc.","Thực hiện bình đẳng giữa các dân tộc cả về quyền và nghĩa vụ, không phân biệt dân tộc đông người hay dân tộc ít người, miền xuôi hay miền ngược.","Quy hoạch, phân bổ, sắp xếp lại dân cư, gắn phát triển kinh tế với bảo đảm an ninh, quốc phòng."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G2_43","num":"43","q":"Anh (chị) cho biết nội dung nào sau đây đúng với đặc điểm của dân tộc Việt Nam?","opts":["Các dân tộc thiểu số ở Việt Nam cư trú phân tán và xen kẽ trên địa bàn rộng lớn, chủ yếu là miền núi, biên giới, hải đảo.","Phân biệt rõ mối quan hệ giữa hai mặt chính trị và tư tưởng trong giải quyết vấn đề tôn giáo.","Chăm lo nâng cao đời sống vật chất tinh thần của đồng bào các dân tộc, các tôn giáo.","Nâng cao đời sống đồng bào các dân tộc thiểu số, giữ gìn và phát huy bản sắc văn hóa các dân tộc."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G2_44","num":"44","q":"Anh (chị) tìm cụm từ còn thiếu trong dấu 3 chấm thể hiện đúng quan điểm tôn giáo của Đảng, Nhà nước ta hiện nay: \"Các tôn giáo được quyền hoạt động trong khuôn khổ của pháp luật và ...\"","opts":["Tôn trọng trong xã hội.","Bình đẳng trước tôn giáo.","Đoàn kết giữa các tôn giáo.","Bình đẳng trước pháp luật."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G2_45","num":"45","q":"Anh (chị) tìm cụm từ còn thiếu trong dấu 3 chấm thể hiện đúng chính sách tôn giáo của Đảng và Nhà nước ta hiện nay: \"Đấu tranh ngăn chặn các hoạt động ... làm phương hại đến lợi ích chung của đất nước\".","opts":["Của các thế lực thù địch lợi dụng tôn giáo.","\"Diễn biến hòa bình\", \"bạo loạn lật đổ\" của các thế lực thù địch lợi dụng tôn giáo.","Của các tổ chức tôn giáo không được pháp luật Việt Nam thừa nhận.","Mê tín dị đoan, các hành vi lợi dụng tín ngưỡng tôn giáo."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G2_46","num":"46","q":"Anh (Chị) cho biết ở Việt Nam chúng ta hiện nay có mấy tôn giáo lớn?","opts":["6 (Phật giáo; Tin Lành; Hồi giáo; Cao Đài; Hòa Hảo).","6 (Phật giáo; Công giáo; Tin Lành; Hồi giáo; Cao Đài; Hòa Hảo).","7 (Phật giáo, Công giáo, Tin Lành, Hồi giáo, Cao Đài, Hòa Hảo; Thiên Chúa).","18 (Phật giáo, Công giáo, Tin Lành, Hồi giáo, Cao Đài, Hòa Hảo, Thiên Chúa, Minh Sư Đạo; Minh Lý Đạo)."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G2_47","num":"47","q":"Anh (chị) cho biết nội dung nào sau đây đúng với quan điểm của Đảng ta về tôn giáo ở Việt Nam?","opts":["Tôn giáo phản ánh khát vọng về một xã hội tự do, bình đẳng, bác ái.","Đồng bào tôn giáo là một bộ phận trong khối đại đoàn kết toàn dân tộc.","Công tác tôn giáo vừa quan tâm giải quyết nhu cầu hợp lý tín ngưỡng của quần chúng, vừa đấu tranh chống địch lợi dụng tôn giáo để chống phá cách mạng.","Tất cả đều đúng."],"ans":2,"note":"","lockOpts":true},{"uid":"HP2_G2_48","num":"48","q":"Anh (chị) cho biết nội dung nào sau đây đúng với giải pháp nâng cao nhận thức xây dựng khối đại đoàn kết dân tộc cho đồng bào dân tộc, tôn giáo?","opts":["Tình hình tôn giáo còn có những diễn biến phức tạp, tiềm ẩn những nhân tố gây mất ổn định.","Phải quan tâm, chăm lo, đào tạo cán bộ cho các dân tộc, có cơ cấu hợp lý về đội ngũ cán bộ làm công tác đảng, quản lý nhà nước ở cơ sở.","Thực hiện tốt các chính sách về dân tộc, tôn giáo và bảo đảm tự do tín ngưỡng, tôn giáo.","Có chính sách đầu tư thu hút nhân tài về các địa phương, trẻ hóa đội ngũ cán bộ ở cơ sở."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G2_49","num":"49","q":"Anh (chị) cho biết nội dung nào sau đây đúng với thủ đoạn lợi dụng vấn đề dân tộc, tôn giáo chống phá cách mạng Việt Nam của các thế lực thù địch?","opts":["Trực tiếp phá hoại khối đại đoàn kết toàn dân tộc, chia rẽ dân tộc đa số với thiểu số và giữa các dân tộc thiểu số với nhau.","Chúng tập trung phá hoại các cơ sở kinh tế xã hội; mua chuộc, lôi kéo, ép buộc đồng bào các dân tộc, tôn giáo chống đối chính quyền.","Chia rẽ đồng bào theo tôn giáo và không theo tôn giáo, giữa đồng bào theo các tôn giáo khác nhau, hòng làm suy yếu khối đại đoàn kết dân tộc.","Vô hiệu hóa sự quản lý của Nhà nước đối với các lĩnh vực đời sống xã hội, nhất là vùng dân tộc, tôn giáo, gây mất ổn định chính trị - xã hội."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G2_50","num":"50","q":"Anh (chị) cho biết nội dung nào sau đây đúng với chính sách của Đảng, Nhà nước ta về dân tộc?","opts":["Tập trung hoàn thiện và triển khai thực hiện tốt các chính sách dân tộc, tôn giáo; có những chính sách đặc thù giải quyết khó khăn cho đồng bào dân tộc thiểu số; thực hiện tốt đoàn kết tôn giáo, đại đoàn kết toàn dân tộc.","Chống tư tưởng dân tộc nước lớn, hẹp hòi, kỳ thị, chia rẽ dân tộc, lợi dụng vấn đề dân tộc để gây mất ổn định chính trị - xã hội.","Phát huy những giá trị văn hóa, đạo đức tốt đẹp của các tôn giáo. Động viên, giúp đỡ các đồng bào theo đạo và các chức sắc tôn giáo sống \"tốt đời, đẹp đạo\".","Nghiêm trị mọi âm mưu, hành động chia rẽ, phá hoại khối đại đoàn kết toàn dân tộc, lợi dụng vấn đề dân tộc, tôn giáo cản trở sự phát triển của đất nước."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G2_51","num":"51","q":"Anh (chị) cho biết nội dung nào sau đây đúng với một số giải pháp nâng cao nhận thức xây dựng khối đại đoàn kết dân tộc cho đồng bào dân tộc, tôn giáo?","opts":["Phát huy vai trò của cả hệ thống chính trị, của những người có uy tín trong các dân tộc, tôn giáo tham gia vào tuyên truyền, giám sát, đóng góp tích cực xây dựng hệ thống chính trị ở cơ sở vùng dân tộc, vùng tôn giáo.","Nâng cao đời sống đồng bào các dân tộc thiểu số, giữ gìn và phát huy bản sắc văn hóa các dân tộc.","Giữ gìn bản sắc văn hóa riêng của các dân tộc, phát triển và làm phong phú thêm nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc.","Củng cố và nâng cao chất lượng hệ thống chính trị ở cơ sở vùng đồng bào dân tộc thiểu số."],"ans":3,"note":"","lockOpts":false}]},{"title":"Chuyên đề 3: PHÒNG, CHỐNG VI PHẠM PHÁP LUẬT VỀ BẢO VỆ MÔI TRƯỜNG VÀ BẢO ĐẢM TRẬT TỰ, AN TOÀN GIAO THÔNG (Câu 52 – 100)","questions":[{"uid":"HP2_G3_52","num":"52","q":"Theo hướng dẫn kỹ thuật phân loại rác tại nguồn của Bộ Tài nguyên và Môi trường, chất thải rắn sinh hoạt được phân làm mấy loại?","opts":["3 loại gồm: chất thải tái chế, chất thải thực phẩm và chất thải khác","4 loại gồm: chất thải tái chế, chất thải thực phẩm, chất thải nguy hại và chất thải khác","2 loại gồm: chất thải tái chế và chất thải không tái chế","Cả ba đáp án trên"],"ans":0,"note":"","lockOpts":true},{"uid":"HP2_G3_53","num":"53","q":"Những loại chất thải rắn sinh hoạt nào sau đây có thể tái chế được?","opts":["Giấy thải, nhựa thải, kim loại thải","Giấy thải, nhựa thải, kim loại thải, thủy tinh thải","Giấy thải, vải, đồ da, đồ gỗ, cao su, thiết bị điện tử thải bỏ","Tất cả các đáp án trên"],"ans":1,"note":"","lockOpts":true},{"uid":"HP2_G3_54","num":"54","q":"Chất thải nguy hại gồm những loại gì?","opts":["Bao bì đựng thuốc bảo vệ thực vật, axit công nghiệp, chất tẩy rửa có thành phần nguy hại, bình gas mini từ hoạt động sinh hoạt; Sơn, mực, chất kết dính (loại có các thành phần nguy hại trong nguyên liệu sản xuất); Găng tay, giẻ lau dính dầu, hóa chất; Kim tiêm, khẩu trang, bông băng bị nhiễm khuẩn từ người bệnh","Các loại bóng đèn huỳnh quang thải; thủy tinh hoạt tính thải; nhiệt kế chứa thủy ngân thải.","Các loại pin, ắc quy thải.","Tất cả các loại trên"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_55","num":"55","q":"Chất lượng môi trường không khí ở Việt Nam (VN AQI) được phân làm mấy loại?","opts":["4 loại gồm xanh, vàng, đỏ, nâu","5 loại gồm xanh, vàng, đỏ, tím, nâu","6 loại gồm xanh, vàng, cam, đỏ, tím, nâu","7 loại gồm xanh, vàng, cam, hồng, đỏ, tím, nâu"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G3_56","num":"56","q":"Các màu sắc nào sau đây được biểu thị cho chất lượng môi trường không khí ô nhiễm?","opts":["Cam, đỏ, tím, nâu","Xanh, cam, tím, nâu","Vàng, đỏ, tím, nâu","Vàng, cam, đỏ, tím"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G3_57","num":"57","q":"Mức độ ô nhiễm không khí nghiêm trọng nhất được quy định bằng màu gì?","opts":["Đỏ","Nâu","Cam","Tím"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G3_58","num":"58","q":"Theo khuyến cáo của Bộ Y tế, vào những ngày môi trường không khí bị ô nhiễm ở mức đỏ cần làm gì?","opts":["Hạn chế hoạt động ngoài trời, hạn chế mở cửa sổ, cửa ra vào thời điểm không khí bị ô nhiễm nặng, đặc biệt các gia đình gần đường giao thông, gần khu vực bị ô nhiễm không khí.","Đeo khẩu trang khi ra ngoài","Vệ sinh mũi, súc họng sáng tối bằng nước muối sinh lý, đặc biệt sau khi ra đường. Tra rửa mắt bằng nước muối sinh lý vào buổi tối trước khi đi ngủ.","Tất cả các biện pháp trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_59","num":"59","q":"Ngày Môi trường thế giới hàng năm tổ chức vào ngày nào?","opts":["Ngày 4/6","Ngày 5/6","Ngày 6/6","Ngày 7/6"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G3_60","num":"60","q":"Sự kiện Giờ Trái Đất diễn ra vào bao giờ?","opts":["Ngày thứ Bảy cuối cùng của tháng 2","Ngày thứ Bảy cuối cùng của tháng 3","Ngày thứ Bảy cuối cùng của tháng 4","Ngày thứ Bảy cuối cùng của tháng 5"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G3_61","num":"61","q":"Chủ đề sự kiện Giờ Trái Đất 2024 là gì?","opts":["Kiến tạo tương lai, bây giờ hoặc không.","Tiết kiệm điện – thành thói quen","Lên tiếng vì thiên nhiên","Giảm dấu chân Carbon - hướng tới Net Zero"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G3_62","num":"62","q":"Hoạt động chính trong sự kiện Giờ Trái Đất là gì?","opts":["Tắt đèn và các thiết bị điện không cần thiết trong một giờ đồng hồ","Tổ chức nhặt rác, dọn dẹp vệ sinh môi trường sống","Tổ chức các hoạt động trồng cây","Tổ chức hoạt động đổi giấy vụn lấy cây xanh"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G3_63","num":"63","q":"Chiến dịch Làm cho thế giới sạch hơn do quốc gia nào khởi xướng?","opts":["Hoa Kỳ","Đức","Nhật","Australia"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G3_64","num":"64","q":"Hoạt động nào sau đây gây ô nhiễm không khí?","opts":["Sản xuất công nghiệp","Phun thuốc trừ sâu","Vứt rác bừa bãi","Chặt phá rừng"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G3_65","num":"65","q":"Các hoạt động chính trong Chiến dịch làm cho thế giới sạch hơn tại Việt Nam gồm:","opts":["Ra quân làm vệ sinh môi trường","Tổ chức các hoạt động trồng cây","Đẩy mạnh công tác tuyên truyền, phổ biến, giáo dục nhằm nâng cao ý thức, trách nhiệm của người dân, cộng đồng trong việc bảo vệ, giữ gìn, đảm bảo vệ sinh môi trường","Tất cả các hoạt động trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_66","num":"66","q":"Mỗi ngày Việt Nam thải ra môi trường khoảng bao nhiêu tấn rác thải sinh hoạt?","opts":["100.000 tấn","60.000 tấn","90.000 tấn","50.000 tấn"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G3_67","num":"67","q":"Nguyên nhân chủ yếu gây ô nhiễm khí thải?","opts":["Do hoạt động phun trào của núi lửa","Do quá trình đốt cháy nguyên, nhiên liệu","Do hoạt động hô hấp ở thực vật","Do lũ lụt"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G3_68","num":"68","q":"Nguyên nhân trực tiếp của biến đổi khí hậu toàn cầu hiện nay là gì?","opts":["Ô nhiễm môi trường","Suy giảm tầng ozon","Hàm lượng các khí nhà kính nhân tạo trong khí quyển tăng lên. Các nguyên nhân địa chất","Tất cả các đáp án trên"],"ans":1,"note":"[Lưu ý: Giữ nguyên theo đáp án đề gốc; về khoa học khí hậu là đáp án C]","lockOpts":true},{"uid":"HP2_G3_69","num":"69","q":"Các hóa chất bảo vệ thực vật và chất độc hóa học thường tích tụ ở những môi trường nào?","opts":["Môi trường đất, môi trường không khí.","Môi trường nước, môi trường không khí.","Môi trường nước","Môi trường đất, môi trường nước, môi trường không khí."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G3_70","num":"70","q":"Để bảo vệ thiên nhiên hoang dã cần ngăn chặn hoạt động nào dưới đây?","opts":["Trồng cây, gây rừng để tạo môi trường sống cho động vật hoang dã.","Săn bắt thú hoang dã, quý hiếm.","Xây dựng các khu bảo tồn, rừng đầu nguồn.","Bảo vệ rừng già, rừng đầu nguồn."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G3_71","num":"71","q":"Luật bảo vệ môi trường được Nhà nước ta ban hành lần đầu tiên vào?","opts":["Tháng 8-1991.","Tháng 1-1994.","Tháng 12-2003.","Tháng 4-2007."],"ans":1,"note":"[Lưu ý: Quốc hội thông qua ngày 27/12/1993, có hiệu lực từ 10/01/1994]","lockOpts":false},{"uid":"HP2_G3_72","num":"72","q":"Nhà nước ban hành Luật bảo vệ môi trường nhằm mục đích?","opts":["Tăng cường công tác quản lý của Nhà nước về bảo vệ môi trường.","Xử phạt các hành vi vi phạm môi trường.","Xây dựng ý thức trách nhiệm bảo vệ môi trường cho người dân.","Thực hiện vai trò quản lý của Nhà nước đối với môi trường."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G3_73","num":"73","q":"Hiện nay Việt Nam đang đứng thứ mấy trên thế giới về ô nhiễm rác thải biển, đặc biệt là rác thải nhựa?","opts":["Thứ 2","Thứ 3","Thứ 4","Thứ 5"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G3_74","num":"74","q":"Biểu hiện của biến đổi khí hậu là gì?","opts":["Nhiệt độ trung bình tăng cao","Mực nước biển dâng","Thiên tai xảy ra ngày càng nhiều","Cả 3 biểu hiện trên"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_75","num":"75","q":"Nội dung nào dưới đây là một trong các mục tiêu của chính sách tài nguyên và bảo vệ môi trường?","opts":["Khai thác nhiều tài nguyên để đẩy mạnh phát triển kinh tế","Sử dụng hợp lý tài nguyên.","Ngăn chặn tình trạng hủy hoại môi trường.","Áp dụng công nghệ hiện đại để xử lý chất thải."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G3_76","num":"76","q":"Anh (Chị) cho biết vị trí của pháp luật về bảo đảm trật tự, an toàn giao thông là gì?","opts":["Là một bộ phận của hệ thống pháp luật hành chính Nhà nước, nhằm thực hiện chức năng quản lý của Nhà nước đối với xã hội.","Là một trong lĩnh vực quản lý của Nhà nước về trật tự, an toàn giao thông.","Là một bộ phận của hệ thống pháp luật hành chính Nhà nước.","Cả A và B."],"ans":2,"note":"","lockOpts":true},{"uid":"HP2_G3_77","num":"77","q":"Anh (Chị) cho biết mục đích của pháp luật về bảo đảm trật tự, an toàn giao thông là gì?","opts":["Nhằm điều chỉnh các quan hệ xã hội phát sinh trong quá trình tổ chức, thực hiện hoạt động chấp hành và điều hành của các cơ quan quản lý nhà nước, tổ chức xã hội và công dân trên lĩnh vực bảo đảm trật tự, an toàn giao thông.","Nhằm ngăn chặn, làm giảm từng bước vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông ở cấp độ thấp nhất.","Nhằm hạn chế tối đa các nguyên nhân, điều kiện dẫn đến vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Nhằm khắc phục triệt để không còn hiện tượng vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G3_78","num":"78","q":"Anh (Chị) cho biết vai trò của pháp luật về bảo đảm trật tự, an toàn giao thông là gì?","opts":["Là ý chí của Nhà nước để chỉ đạo và tổ chức thực hiện bảo đảm trật tự, an toàn giao thông.","Là cơ sở, công cụ pháp lý quan trọng để thực hiện chức năng quản lý Nhà nước về bảo đảm trật tự, an toàn giao thông, trật tự an toàn xã hội.","Là nội dung quan trọng để bảo đảm trật tự, an toàn giao thông, trật tự an toàn xã hội.","Cả A và B."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_79","num":"79","q":"Anh (Chị) cho biết chủ thể nào có thẩm quyền ban hành các văn bản quy phạm pháp luật có liên quan đến bảo đảm trật tự, an toàn giao thông?","opts":["Quốc hội.","Các cơ quan hành chính ở trung ương, địa phương, các cơ quan liên ngành, liên bộ.","Các bộ, ngành.","Tất cả các đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_80","num":"80","q":"Anh (Chị) cho biết đâu là dạng vi phạm pháp luật về bảo đảm trật tự an toàn giao thông?","opts":["Vi phạm hành chính.","Vi phạm hình sự.","Vi phạm hợp đồng dân sự.","Cả A và B."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_81","num":"81","q":"Anh (Chị) cho biết các dấu hiệu vi phạm hành chính xảy ra trong bảo đảm trật tự, an toàn giao thông là gì?","opts":["Tính nguy hiểm cho xã hội.","Tính trái pháp luật về bảo đảm trật tự, an toàn giao thông.","Tính có lỗi.","Tất cả các đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_82","num":"82","q":"Anh (Chị) cho biết đâu là dấu hiệu vi phạm hành chính xảy ra trong bảo đảm trật tự, an toàn giao thông?","opts":["Hành vi phóng nhanh, vượt ẩu khi tham gia giao thông.","Tính chủ quan, lơi là trong tham gia giao thông.","Tính nguy hiểm cho xã hội.","Tất cả các đáp án trên."],"ans":2,"note":"","lockOpts":true},{"uid":"HP2_G3_83","num":"83","q":"Anh (Chị) cho biết đâu là nguyên nhân, điều kiện cơ bản dẫn đến vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Quản lý nhà nước về hoạt động giao thông còn nhiều yếu kém, hạn chế.","Ý thức tự giác chấp hành pháp luật trật tự, an toàn giao thông của người tham gia giao thông còn nhiều hạn chế.","Sự không tương thích giữa các yếu tố cơ bản cấu thành hoạt động giao thông vận tải quốc gia.","Tất cả các đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_84","num":"84","q":"Anh (Chị) cho biết đâu là nguyên nhân, điều kiện cơ bản dẫn đến vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Quản lý nhà nước về hoạt động giao thông có nhiều tiến bộ.","Ý thức tự giác chấp hành pháp luật trật tự, an toàn giao thông của người tham gia giao thông đã được nâng lên.","Sự không tương thích giữa các yếu tố cơ bản cấu thành hoạt động giao thông vận tải quốc gia.","Tất cả các đáp án trên."],"ans":2,"note":"","lockOpts":true},{"uid":"HP2_G3_85","num":"85","q":"Anh (Chị) cho biết một trong những nguyên nhân, điều kiện cơ bản dẫn đến vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là gì?","opts":["Sự phối hợp giữa các cơ quan chuyên trách chưa tốt.","Ý thức tự giác chấp hành pháp luật trật tự, an toàn giao thông của người tham gia giao thông còn nhiều hạn chế.","Vai trò của đội ngũ cán bộ, chiến sĩ công an giao thông còn hạn chế trong duy trì bảo đảm trật tự, an toàn giao thông.","Tất cả các đáp án trên đều đúng."],"ans":1,"note":"","lockOpts":true},{"uid":"HP2_G3_86","num":"86","q":"Anh (Chị) cho biết công tác thực hiện phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là nhiệm vụ của chủ thể nào?","opts":["Công an nhân dân, Quân đội nhân dân.","Của toàn xã hội.","Quốc hội, Chính phủ và Ủy ban nhân dân các cấp.","Nhà nước cùng các ngành, các tổ chức đoàn thể và công dân."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G3_87","num":"87","q":"Anh (Chị) cho biết vai trò, trách nhiệm chính của Nhà trường trong đấu tranh phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Kết hợp với các tổ chức, đoàn thể quần chúng phát hiện phòng chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Tăng cường công tác tuyên truyền, phổ biến, giáo dục pháp luật về trật tự, an toàn giao thông cho học sinh, sinh viên.","Kết hợp với lực lượng công an địa phương phát hiện, đấu tranh xử lý vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Chủ động nghiên cứu các chủ trương, biện pháp để tổ chức phòng chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G3_88","num":"88","q":"Nghị định số 168/2024/NĐ-CP ngày 26 tháng 12 năm 2024 về \"Quy định xử phạt vi phạm hành chính về TTATGT trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe\" quy định phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với người điều khiển xe mô tô, xe gắn máy thực hiện hành vi vi phạm nào sau đây?","opts":["Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 80 miligam/100 mililit máu hoặc vượt quá 0,4 miligam/1 lít khí thở.","Điều khiển xe chạy quá tốc độ quy định trên 20 km/h.","Không chấp hành hiệu lệnh của đèn tín hiệu giao thông.","Đi ngược chiều của đường một chiều; đi ngược chiều trên đường có biển \"Cấm đi ngược chiều\", trừ hành vi vi phạm quy định tại điểm b khoản này và các trường hợp xe ưu tiên đang đi làm nhiệm vụ khẩn cấp theo quy định; điều khiển xe đi trên vỉa hè, trừ trường hợp điều khiển xe đi qua vỉa hè để vào nhà, cơ quan."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G3_89","num":"89","q":"Anh (Chị) cho biết Nghị định số 168/2024/NĐ-CP ngày 26 tháng 12 năm 2024 về \"Quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe\" quy định phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe mô tô, xe gắn máy thực hiện hành vi vi phạm nào sau đây?","opts":["Chưa vượt quá 50 miligam/100 mililit máu hoặc chưa vượt quá 0,25 miligam/1 lít khí thở.","Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 50 miligam đến 80 miligam/100 mililit máu hoặc vượt quá 0,25 miligam đến 0,4 miligam/1 lít khí thở.","Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 80 miligam/100 mililit máu hoặc vượt quá 0,4 miligam/1 lít khí thở.","Tất cả các đáp án trên đều đúng."],"ans":1,"note":"","lockOpts":true},{"uid":"HP2_G3_90","num":"90","q":"Anh (Chị) cho biết Nghị định số 168/2024/NĐ-CP ngày 26 tháng 12 năm 2024 quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trên các lĩnh vực nào?","opts":["Quy định xử phạt vi phạm hành chính trong lĩnh vực giao thông đường bộ và đường sắt.","Quy định xử phạt vi phạm hành chính trong lĩnh vực giao thông đường bộ.","Quy định xử phạt vi phạm hành chính trong lĩnh vực giao thông đường thủy nội địa.","Cả B và C."],"ans":0,"note":"","lockOpts":true},{"uid":"HP2_G3_91","num":"91","q":"Anh (Chị) cho biết theo Nghị định số 168/2024/NĐ-CP ngày 26 tháng 12 năm 2024, người điều khiển xe mô tô, gắn máy trên đường mà trong máu hoặc hơi thở có nồng độ cồn nhưng chưa vượt quá 50 miligam/100 mililit máu hoặc chưa vượt quá 0,25 miligam/1 lít khí thở thì bị phạt tiền là bao nhiêu?","opts":["2 triệu - 3 triệu đồng.","4 triệu - 5 triệu đồng.","6 triệu - 8 triệu đồng.","8 triệu - 10 triệu đồng."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G3_92","num":"92","q":"Anh (Chị) cho biết theo Nghị định số 168/2024/NĐ-CP ngày 26 tháng 12 năm 2024 quy định mức phạt từ 800.000 đồng đến 1.000.000 đồng đối với hành vi nào sau đây?","opts":["Người điều khiển xe chạy quá tốc độ quy định từ 05 km/h đến dưới 10 km/h.","Người điều khiển xe chạy quá tốc độ quy định từ 10 km/h đến 20 km/h.","Người điều khiển xe chạy quá tốc độ quy định trên 20 km/h.","Tất cả các đáp án trên."],"ans":1,"note":"","lockOpts":true},{"uid":"HP2_G3_93","num":"93","q":"Anh (Chị) cho biết một trong những nội dung biện pháp phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Tuyên truyền, phổ biến, giáo dục pháp luật về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về trật tự, an toàn giao thông đường sắt cho người dân.","Tuyên truyền, phổ biến, giáo dục pháp luật về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về bảo đảm trật tự, an toàn giao thông cho người dân.","Tuyên truyền, phổ biến, giáo dục về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về bảo đảm trật tự, an toàn giao thông đường bộ cho người dân.","Tất cả các đáp án trên."],"ans":1,"note":"","lockOpts":true},{"uid":"HP2_G3_94","num":"94","q":"Anh (Chị) cho biết đâu là những nội dung biện pháp phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Tham mưu, đề xuất với Nhà nước xây dựng và hoàn thiện hệ thống các văn bản pháp luật phục vụ phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Tuyên truyền, phổ biến, giáo dục pháp luật về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về bảo đảm trật tự, an toàn giao thông cho sinh viên.","Tổ chức phát động phong trào toàn dân tham gia phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông, gắn với vận động thực hiện phong trào \"Toàn dân tham gia bảo vệ an ninh Tổ quốc\".","Cả A và C."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_95","num":"95","q":"Anh (Chị) cho biết đâu là những nội dung biện pháp phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Tham mưu, đề xuất với Nhà nước xây dựng và hoàn thiện hệ thống các văn bản pháp luật phục vụ phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Tuyên truyền, phổ biến, giáo dục pháp luật về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về bảo đảm trật tự, an toàn giao thông cho người dân.","Tổ chức phát động phong trào toàn dân tham gia phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông, gắn với vận động thực hiện phong trào \"Toàn dân tham gia bảo vệ an ninh Tổ quốc\".","Tất cả các đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_96","num":"96","q":"Anh (Chị) cho biết đâu là những nội dung biện pháp phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Tổ chức phát động phong trào toàn dân tham gia phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn xã hội gắn với vận động thực hiện phong trào \"Toàn dân tham gia bảo vệ an ninh Tổ quốc\".","Tuyên truyền, phổ biến, giáo dục pháp luật về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về bảo đảm trật tự, an toàn giao thông cho sinh viên.","Tham mưu, đề xuất với Nhà trường xây dựng và hoàn thiện hệ thống các văn bản pháp luật phục vụ phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Tất cả các đáp án đều sai."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_97","num":"97","q":"Anh (Chị) cho biết trách nhiệm của Nhà trường trong phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Tăng cường công tác tuyên truyền, phổ biến, giáo dục pháp luật về trật tự, an toàn giao thông đến mọi đối tượng sinh viên, học sinh.","Tăng cường công tác giáo dục, quản lý giáo viên khi hoạt động tham gia giao thông.","Phối hợp với lực lượng chức năng tăng cường tuần tra, phát hiện và xử lý nghiêm những hành vi vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Quản lý chặt chẽ phương tiện giao thông của giáo viên, sinh viên, học sinh."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G3_98","num":"98","q":"Anh (Chị) cho biết trách nhiệm của sinh viên trong phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Tuyên truyền phổ biến pháp luật phòng chống vi phạm pháp luật về đảm bảo trật tự, an toàn giao thông cho mọi người.","Phối hợp với lực lượng chức năng tăng cường tuần tra, phát hiện và xử lý nghiêm những hành vi vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Chấp hành nghiêm chỉnh những nội quy, quy định của Nhà trường trong đảm bảo trật tự, an toàn giao thông.","Cả đáp án A và C."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G3_99","num":"99","q":"Anh (Chị) cho biết trách nhiệm của sinh viên trong phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Tuyên truyền phổ biến pháp luật phòng chống vi phạm pháp luật về đảm bảo trật tự, an toàn giao thông cho học sinh.","Phối hợp với lực lượng chức năng tăng cường tuần tra, phát hiện và xử lý nghiêm những hành vi vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Trực tiếp tham gia các hoạt động phòng ngừa vi phạm pháp luật về đảm bảo trật tự, an toàn giao thông, tham gia vào các tổ chức thanh niên xung kích.","Cả đáp án A và C."],"ans":2,"note":"","lockOpts":true},{"uid":"HP2_G3_100","num":"100","q":"Anh (Chị) cho biết trách nhiệm của sinh viên trong phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","opts":["Khi có vụ việc vi phạm trật tự an toàn giao thông đối với sinh viên của Nhà trường phải kịp thời phát hiện và cung cấp thông tin có liên quan cho lãnh đạo Nhà trường và cho cơ quan chức năng.","Tuyên truyền phổ biến pháp luật phòng chống vi phạm pháp luật về đảm bảo trật tự, an toàn giao thông cho học sinh.","Tham mưu, đề xuất với Nhà trường xây dựng và hoàn thiện hệ thống các văn bản pháp luật phục vụ phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Cả đáp án A và B."],"ans":0,"note":"","lockOpts":true}]},{"title":"Chuyên đề 4: PHÒNG, CHỐNG VI PHẠM PHÁP LUẬT VỀ BẢO VỆ DANH DỰ, NHÂN PHẨM CỦA CON NGƯỜI (Câu 101 – 126)","questions":[{"uid":"HP2_G4_101","num":"101","q":"Anh/chị cho biết chủ thể của tội phạm là ai?","opts":["Người có năng lực trách nhiệm hình sự","Người có năng lực trách nhiệm hình sự và đạt đến một độ tuổi nhất định","Pháp nhân thương mại","Người có năng lực trách nhiệm hình sự và pháp nhân thương mại"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G4_102","num":"102","q":"Anh/chị cho biết có mấy yếu tố để cấu thành tội phạm?","opts":["3 yếu tố","4 yếu tố","5 yếu tố","6 yếu tố"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G4_103","num":"103","q":"Anh/chị cho biết chủ thể của tội phạm xâm phạm danh dự, nhân phẩm của con người là ai?","opts":["Người có năng lực trách nhiệm hình sự.","Là pháp nhân thương mại.","Người có năng lực trách nhiệm hình sự và đạt độ tuổi nhất định","Cả A và C"],"ans":2,"note":"","lockOpts":true},{"uid":"HP2_G4_104","num":"104","q":"Anh/chị cho biết mặt chủ quan của tội phạm xâm phạm danh dự, nhân phẩm của con người được thực hiện như thế nào?","opts":["Phần lớn các tội phạm được thực hiện với lỗi vô ý.","Phần lớn các tội phạm được thực hiện với lỗi cố ý.","Phần lớn các tội phạm được thực hiện với lỗi cố ý trực tiếp","Phần lớn các tội phạm được thực hiện một cách gián tiếp"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G4_105","num":"105","q":"Anh/chị cho biết tội phạm xâm phạm danh dự, nhân phẩm của con người được chia thành mấy nhóm chính?","opts":["13 nhóm","14 nhóm","15 nhóm","16 nhóm"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G4_106","num":"106","q":"Anh/chị cho biết phòng ngừa tội phạm được thực hiện theo hướng nào?","opts":["Phát hiện, khắc phục, hạn chế và đi đến thủ tiêu các hiện tượng xã hội tiêu cực","Hạn chế đến mức thấp nhất hậu quả, tác hại khi tội phạm xảy ra","Các cơ quan chức năng phải phối hợp nhịp nhàng","A và B"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G4_107","num":"107","q":"Anh/chị cho biết có mấy biện pháp phòng ngừa tội phạm xâm phạm danh dự, nhân phẩm của người khác?","opts":["Có 2 biện pháp","Có 3 biện pháp","Có 4 biện pháp","Có 5 biện pháp"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G4_108","num":"108","q":"Anh/chị cho biết có mấy nguyên tắc trong phòng ngừa tội phạm xâm phạm danh dự, nhân phẩm người khác?","opts":["Có 3 nguyên tắc","Có 4 nguyên tắc","Có 5 nguyên tắc","Có 6 nguyên tắc"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G4_109","num":"109","q":"Anh/chị cho biết chủ thể trong hoạt động phòng ngừa tội phạm xâm phạm danh dự, nhân phẩm của người khác là ai?","opts":["Quốc hội, hội đồng nhân dân các cấp","Chính phủ, ủy ban nhân dân các cấp","Các cơ quan bảo vệ pháp luật và công dân","Cả A, B và C"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G4_110","num":"110","q":"Anh/chị cho biết có mấy nội dung hoạt động phòng chống tội phạm xâm phạm danh dự, nhân phẩm người khác?","opts":["Có 2 nội dung","Có 3 nội dung","Có 4 nội dung","Có 5 nội dung"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G4_111","num":"111","q":"Anh/chị cho biết Điều 141 Bộ luật Hình sự năm 2015 (sửa đổi bổ sung năm 2017) quy định về tội hiếp dâm có khung hình phạt nhẹ nhất là bao nhiêu?","opts":["Bị phạt tù từ 02 năm đến 07 năm.","Bị phạt tù từ 02 năm đến 8 năm","Bị phạt tù từ 03 năm đến 7 năm","Bị phạt tù từ 02 năm đến 9 năm"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G4_112","num":"112","q":"Anh/chị cho biết Điều 142 Bộ luật Hình sự năm 2015 (sửa đổi bổ sung năm 2017) quy định về tội hiếp dâm người dưới 16 tuổi có khung hình phạt nhẹ nhất là bao nhiêu?","opts":["Bị phạt tù từ 02 năm đến 07 năm.","Bị phạt tù từ 02 năm đến 9 năm","Bị phạt tù từ 02 năm đến 12 năm","Bị phạt tù từ 07 năm đến 15 năm"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G4_113","num":"113","q":"Anh/chị cho biết Điều 143 Bộ luật Hình sự năm 2015 (sửa đổi bổ sung năm 2017) quy định về tội cưỡng dâm thì có khung hình phạt nhẹ nhất là bao nhiêu?","opts":["Bị phạt tù từ 01 năm đến 05 năm.","Bị phạt tù từ 02 năm đến 05 năm","Bị phạt tù từ 01 năm đến 04 năm","Bị phạt tù từ 02 năm đến 04 năm"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G4_114","num":"114","q":"Anh/chị cho biết Điều 145 Bộ luật Hình sự năm 2015 (sửa đổi bổ sung năm 2017) quy định về tội giao cấu hoặc thực hiện hành vi quan hệ tình dục khác với người từ đủ 13 tuổi đến dưới 16 tuổi thì có khung hình phạt nhẹ nhất là bao nhiêu?","opts":["Bị phạt tù từ 01 năm đến 05 năm.","Bị phạt tù từ 02 năm đến 05 năm","Bị phạt tù từ 01 năm đến 04 năm","Bị phạt tù từ 02 năm đến 04 năm"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G4_115","num":"115","q":"Anh/chị cho biết Điều 155 Bộ luật Hình sự năm 2015 (sửa đổi bổ sung năm 2017) quy định về tội làm nhục người khác có khung hình phạt nhẹ nhất là bao nhiêu?","opts":["Bị phạt cảnh cáo, phạt tiền từ 10.000.000 đồng đến 30.000.000 đồng hoặc phạt cải tạo không giam giữ đến 03 năm.","Bị phạt tù từ 02 năm đến 05 năm","Bị phạt tù từ 01 năm đến 04 năm","Bị phạt tù từ 02 năm đến 04 năm"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G4_116","num":"116","q":"Anh/chị cho biết Điều 156 Bộ luật Hình sự năm 2015 (sửa đổi bổ sung năm 2017) quy định về tội vu khống người khác có khung hình phạt nhẹ nhất là bao nhiêu?","opts":["Bị phạt tiền từ 10.000.000 đồng đến 50.000.000 đồng, phạt cải tạo không giam giữ đến 02 năm hoặc phạt tù từ 03 tháng đến 01 năm","Bị phạt tù từ 01 năm đến 03 năm","Bị phạt tù từ 01 năm đến 04 năm","Bị phạt tù từ 02 năm đến 05 năm"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G4_117","num":"117","q":"Anh/chị cho biết khi tổ chức hoạt động phòng ngừa tội phạm ta cần tuân thủ theo những nguyên tắc nào?","opts":["Nguyên tắc pháp chế","Nguyên tắc suy đoán","Nguyên tắc công bằng","Nguyên tắc đạo đức"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G4_118","num":"118","q":"Anh/chị cho biết khi tổ chức hoạt động phòng ngừa tội phạm ta cần tuân thủ theo những nguyên tắc nào?","opts":["Nguyên tắc suy đoán","Nguyên tắc dân chủ xã hội chủ nghĩa","Nguyên tắc công bằng","Nguyên tắc đạo đức"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G4_119","num":"119","q":"Anh/chị cho biết khi tổ chức hoạt động phòng ngừa tội phạm ta cần tuân thủ theo những nguyên tắc nào?","opts":["Nguyên tắc suy đoán","Nguyên tắc công bằng","Nguyên tắc nhân đạo","Nguyên tắc đạo đức"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G4_120","num":"120","q":"Anh/chị cho biết khi tổ chức hoạt động phòng ngừa tội phạm ta cần tuân thủ theo những nguyên tắc nào?","opts":["Nguyên tắc suy đoán","Nguyên tắc công bằng","Nguyên tắc đạo đức","Nguyên tắc khoa học và tiến bộ"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G4_121","num":"121","q":"Anh/chị cho biết có mấy nguyên nhân chính dẫn đến tình trạng phạm tội xâm phạm danh dự, nhân phẩm của người khác?","opts":["Có 6 nguyên nhân","Có 7 nguyên nhân","Có 8 nguyên nhân","Có 9 nguyên nhân"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G4_122","num":"122","q":"Theo anh/chị thì tình trạng phạm tội danh dự, nhân phẩm của người khác được xuất phát từ những nguyên nhân nào sau đây?","opts":["Sự tác động bởi sự phát triển của khoa học","Sự tác động bởi mặt trái của nền kinh tế thị trường","Sự hiếu thắng, tò mò của tuổi trẻ","Sự thiếu quan tâm của gia đình"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G4_123","num":"123","q":"Theo anh/chị thì tình trạng phạm tội danh dự, nhân phẩm của người khác được xuất phát từ những nguyên nhân nào sau đây?","opts":["Sự tác động bởi sự phát triển của khoa học","Sự tác động bởi lối sống ích kỷ","Sự ảnh hưởng của tội phạm và TNXH của các quốc gia khác","Sự thiếu quan tâm của gia đình"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G4_124","num":"124","q":"Theo anh/chị thì tình trạng phạm tội danh dự, nhân phẩm của người khác được xuất phát từ những nguyên nhân nào sau đây?","opts":["Sự thiếu sót trong mặt giáo dục đạo đức, lối sống... của người dân","Sự tác động bởi lối sống ích kỷ","Sự ảnh hưởng của tội phạm và TNXH của các quốc gia khác","Sự thiếu quan tâm của gia đình"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G4_125","num":"125","q":"Theo anh/chị thì tình trạng phạm tội danh dự, nhân phẩm của người khác được xuất phát từ những nguyên nhân nào sau đây?","opts":["Công tác quản lý của ngành Công an còn lỏng lẻo","Công tác giáo dục của Nhà trường còn ít","Công tác quản lý Nhà nước về an ninh trật tự còn bộc lộ nhiều sơ hở","Công tác dạy dỗ của gia đình thiếu được quan tâm"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G4_126","num":"126","q":"Theo anh/chị thì tình trạng phạm tội danh dự, nhân phẩm của người khác được xuất phát từ những nguyên nhân nào sau đây?","opts":["Phong trào đấu tranh chống tội phạm của quần chúng chưa mạnh mẽ","Công tác đấu tranh chống tội phạm của các cơ quan chức năng còn bộc lộ nhiều yếu kém","Hệ thống pháp luật chưa hoàn thiện","Cả A, B và C"],"ans":3,"note":"","lockOpts":true}]},{"title":"Chuyên đề 5: AN TOÀN THÔNG TIN VÀ PHÒNG, CHỐNG VI PHẠM PHÁP LUẬT TRÊN KHÔNG GIAN MẠNG (Câu 127 – 151)","questions":[{"uid":"HP2_G5_127","num":"127","q":"Anh (Chị) cho biết an toàn thông tin là gì?","opts":["An toàn thông tin bảo đảm cho các hoạt động của các cơ sở hạ tầng thông tin, trong đó bao gồm an toàn phần cứng và phần mềm theo các tiêu chuẩn kỹ thuật do Nhà nước ban hành; duy trì các tính chất bí mật, toàn vẹn, sẵn sàng của thông tin.","An toàn thông tin là an toàn kỹ thuật cho các hoạt động của các cơ sở hạ tầng thông tin, trong đó bao gồm an toàn phần cứng và phần mềm theo các tiêu chuẩn kỹ thuật do Nhà nước ban hành; duy trì các tính chất bí mật, toàn vẹn, sẵn sàng của thông tin trong lưu trữ, xử lý và truyền dẫn trên mạng.","An toàn thông tin là an toàn kỹ thuật cho các hoạt động của các cơ sở hạ tầng thông tin, trong đó bao gồm an toàn phần cứng và phần mềm theo các tiêu chuẩn kỹ thuật do Nhà nước ban hành.","An toàn thông tin là an toàn kỹ thuật cho các hoạt động của các cơ sở hạ tầng thông tin, duy trì các tính chất bí mật, toàn vẹn, sẵn sàng của thông tin trong lưu trữ, xử lý và truyền dẫn trên mạng."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G5_128","num":"128","q":"Anh (Chị) cho biết an ninh mạng là gì?","opts":["Là phòng ngừa và bảo vệ hệ thống thông tin trên mạng tránh bị truy nhập, sử dụng, tiết lộ, gián đoạn, sửa đổi hoặc phá hoại trái phép nhằm bảo đảm tính nguyên vẹn, tính bảo mật và tính khả dụng của thông tin.","Là sự bảo vệ thông tin, hệ thống thông tin trên mạng tránh bị truy nhập, sử dụng, tiết lộ, gián đoạn, sửa đổi hoặc phá hoại trái phép thông tin.","Là sự bảo vệ thông tin, hệ thống thông tin trên mạng tránh bị truy nhập, sử dụng, tiết lộ, gián đoạn, sửa đổi hoặc phá hoại trái phép nhằm bảo đảm tính nguyên vẹn, tính bảo mật và tính khả dụng của thông tin.","Là sự bảo vệ thông tin mạng tránh bị truy nhập, sử dụng, tiết lộ, gián đoạn, sửa đổi hoặc phá hoại trái phép nhằm bảo đảm tính nguyên vẹn, tính bảo mật và tính khả dụng của thông tin."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G5_129","num":"129","q":"Anh (Chị) cho biết tội phạm sử dụng công nghệ cao là gì?","opts":["Là loại tội phạm sử dụng những thành tựu mới của khoa học - kỹ thuật và công nghệ hiện đại làm công cụ, phương tiện để thực hiện hành vi phạm tội một cách cố ý hoặc vô ý, gây nguy hiểm cho xã hội.","Là loại tội phạm sử dụng những thành tựu mới của khoa học - kỹ thuật và công nghệ hiện đại làm công cụ, phương tiện để thực hiện hành vi phạm tội.","Là loại tội phạm sử dụng những thành tựu mới của công nghệ hiện đại làm công cụ, phương tiện để thực hiện hành vi phạm tội một cách cố ý hoặc vô ý, gây nguy hiểm cho xã hội.","Là loại tội phạm sử dụng những thành tựu mới của khoa học - kỹ thuật và công nghệ hiện đại để thực hiện hành vi phạm tội một cách cố ý hoặc vô ý."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G5_130","num":"130","q":"Anh (Chị) cho biết chủ thể tội phạm sử dụng công nghệ cao là người như thế nào?","opts":["Là người có trình độ học vấn, chuyên môn cao.","Là người có thủ đoạn rất tinh vi.","Hành động của họ khó phát hiện.","Cả 3 phương án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G5_131","num":"131","q":"Anh (Chị) cho biết thực trạng an toàn thông tin ở Việt Nam như thế nào?","opts":["Tình hình an toàn an ninh mạng tiếp tục diễn biến phức tạp, tồn tại nhiều cơ sở gây nguy cơ bị tấn công.","An toàn thông tin mạng diễn biến phức tạp ảnh hưởng an ninh quốc gia.","Tình hình an toàn an ninh mạng tiếp tục diễn biến phức tạp, tồn tại nhiều cơ sở gây nguy cơ bị tấn công, phá hoại hạ tầng mạng thông tin, ảnh hưởng tới an ninh quốc gia.","Tình hình an toàn an ninh mạng tiếp tục diễn biến phức tạp, ảnh hưởng tới an ninh quốc gia."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G5_132","num":"132","q":"Anh (Chị) cho biết thuật ngữ SPAM xuất hiện năm nào?","opts":["1968.","1978.","1980.","1987."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G5_133","num":"133","q":"Anh (Chị) cho biết các đối tượng đã sử dụng hình thức gì để tạo ra tin giả?","opts":["Giả hình.","Giả tiếng.","Giả video.","Cả 3 phương án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G5_134","num":"134","q":"Anh (Chị) cho biết Bộ luật Hình sự được sửa đổi, bổ sung và có hiệu lực thi hành ngày tháng năm nào?","opts":["Bộ luật Hình sự sửa đổi được Quốc hội thông qua ngày 20/6/2016 và có hiệu lực thi hành 01/01/2017.","Bộ luật Hình sự sửa đổi được Quốc hội thông qua ngày 20/6/2017 và có hiệu lực thi hành 01/01/2018.","Bộ luật Hình sự sửa đổi được Quốc hội thông qua ngày 20/11/2017 và có hiệu lực thi hành 01/7/2018.","Bộ luật Hình sự sửa đổi được Quốc hội thông qua ngày 20/6/2018 và có hiệu lực thi hành 01/01/2019."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G5_135","num":"135","q":"Anh (Chị) cho biết Bộ luật Hình sự có mấy chương và bao nhiêu điều?","opts":["Bộ luật Hình sự có 26 chương và 426 điều.","Bộ luật Hình sự có 26 chương và 462 điều.","Bộ luật Hình sự có 27 chương và 426 điều.","Bộ luật Hình sự có 27 chương và 462 điều."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G5_136","num":"136","q":"Anh (Chị) cho biết Mục 2, Chương XXI, Bộ luật Hình sự quy định tội phạm trong lĩnh vực công nghệ thông tin, mạng viễn thông có mấy điều?","opts":["Có 8 điều.","Có 9 điều.","Có 10 điều.","Có 11 điều."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G5_137","num":"137","q":"Anh (Chị) cho biết Luật An toàn thông tin mạng năm 2015 có bao nhiêu chương và bao nhiêu điều?","opts":["Luật An toàn thông tin năm 2015 có 8 chương và 56 điều.","Luật An toàn thông tin năm 2015 có 9 chương và 54 điều.","Luật An toàn thông tin năm 2015 có 9 chương và 56 điều.","Luật An toàn thông tin năm 2015 có 8 chương và 54 điều."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G5_138","num":"138","q":"Anh (Chị) cho biết Luật An ninh mạng năm 2018 có bao nhiêu chương?","opts":["6 chương","7 chương","8 chương","9 chương"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G5_139","num":"139","q":"Anh (Chị) cho biết Luật An ninh mạng năm 2018 có bao nhiêu điều?","opts":["33 điều","37 điều","40 điều","43 điều"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G5_140","num":"140","q":"Anh (Chị) cho biết có bao nhiêu biện pháp phòng, chống vi phạm pháp luật trên không gian mạng?","opts":["Có 3 biện pháp","Có 4 biện pháp","Có 5 biện pháp","Có 6 biện pháp"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G5_141","num":"141","q":"Anh (Chị) cho biết cơ quan chuyên trách an ninh mạng là cơ quan nào?","opts":["Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao, Bộ Công an.","Bộ Tư lệnh Tác chiến không gian mạng, Bộ Quốc phòng.","Lực lượng bảo vệ an ninh mạng tại bộ, ngành, UBND tỉnh, cơ quan, tổ chức quản lý trực tiếp hệ thống thông tin quan trọng về an ninh quốc gia.","Cả 3 phương án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G5_142","num":"142","q":"Anh (Chị) cho biết nội dung biện pháp thứ nhất phòng, chống vi phạm pháp luật trên không gian mạng?","opts":["Giáo dục nâng cao nhận thức về bảo vệ chủ quyền quốc gia, các lợi ích và sự nguy hại đến từ không gian mạng.","Giáo dục nâng cao nhận thức về các lợi ích và sự nguy hại đến từ không gian mạng.","Giáo dục nâng cao nhận thức về bảo vệ chủ quyền quốc gia trên không gian mạng.","Nâng cao nhận thức về các lợi ích và sự nguy hại đến từ không gian mạng."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G5_143","num":"143","q":"Anh (Chị) cho biết đâu là thủ đoạn mà các đối tượng xấu sử dụng để chiếm quyền giám sát Camera IP?","opts":["Tấn công trực tiếp vào thiết bị Camera bằng cách Quét (Scan) IP và Port của Camera rồi sau đó Hacker tìm cách xâm nhập vào hệ thống.","Hacker sẽ dùng một phần mềm gián điệp cài trên Camera quan sát tạo thành một mạng Botnet để tấn công bằng phương thức từ chối dịch vụ phân tán (DDOS).","Cả 2 đều đúng.","Cả 2 đều sai."],"ans":2,"note":"","lockOpts":true},{"uid":"HP2_G5_144","num":"144","q":"Anh (Chị) cho biết đâu là quan niệm về lãnh thổ, chủ quyền, biên giới của một quốc gia?","opts":["Là đất liền, hải đảo, vùng biển và vùng trời.","Là lãnh thổ không gian mạng, chủ quyền không gian mạng.","Là đất liền, hải đảo, vùng biển và vùng trời, lãnh thổ không gian mạng, chủ quyền không gian mạng.","Tất cả đều sai."],"ans":2,"note":"","lockOpts":true},{"uid":"HP2_G5_145","num":"145","q":"Anh (Chị) cho biết thế nào là lãnh thổ không gian mạng?","opts":["Là một bộ phận hợp thành lãnh thổ quốc gia.","Là nơi xác định biên giới mạng.","Là nơi thực thi chủ quyền quốc gia trên không gian mạng.","Cả 3 phương án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G5_146","num":"146","q":"Anh (Chị) cho biết đâu là hình thức, thủ đoạn được các đối tượng sử dụng để chiếm đoạt tài khoản mạng xã hội?","opts":["Sử dụng Trojan, Keylog.","Tạo tin giả.","Sử dụng công nghệ TTS (công cụ chuyển văn bản thành tiếng nói - text to speech) để tạo ra các cuộc gọi tự động với giọng robot thu sẵn.","Cắt ghép tạo hình ảnh người giả y như thật để chiếm đoạt tài khoản mạng xã hội."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G5_147","num":"147","q":"Anh (Chị) cho biết Luật An ninh mạng năm 2018 được xây dựng nhằm mục đích gì?","opts":["Nhằm bảo vệ người dùng hợp pháp trên không gian mạng.","Phòng ngừa, đấu tranh, làm thất bại hoạt động sử dụng không gian mạng xâm phạm an ninh quốc gia, chống Nhà nước.","Phòng ngừa, ngăn chặn, ứng phó, khắc phục hậu quả của các đợt tấn công mạng, khủng bố mạng và phòng, chống nguy cơ chiến tranh mạng.","Tất cả các phương án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G5_148","num":"148","q":"Anh (Chị) cho biết đâu là nội dung biện pháp thứ 2 trong phòng chống vi phạm pháp luật trên không gian mạng?","opts":["Tuyên truyền, phổ biến, giáo dục các quy định của pháp luật về quản lý không gian mạng.","Giáo dục cho mọi người về các hành vi vi phạm trên không gian mạng.","Phòng ngừa, ngăn chặn, ứng phó, khắc phục hậu quả của các đợt tấn công mạng.","Giáo dục nâng cao nhận thức về bảo vệ chủ quyền quốc gia trên không gian mạng."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G5_149","num":"149","q":"Anh (Chị) cho biết đâu là nội dung biện pháp thứ 3 trong phòng chống vi phạm pháp luật trên không gian mạng?","opts":["Giáo dục nâng cao nhận thức về bảo vệ chủ quyền quốc gia, các lợi ích và sự nguy hại đến từ không gian mạng.","Tuyên truyền, phổ biến, giáo dục các quy định của pháp luật về quản lý không gian mạng.","Bồi dưỡng kỹ năng nhận diện các âm mưu, thủ đoạn tấn công mạng và các hình thái phát sinh trên không gian mạng.","Nâng cao ý thức phòng, tránh, tự vệ và sử dụng biện pháp kỹ thuật để khắc phục hậu quả trong trường hợp bị tấn công trên không gian mạng."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G5_150","num":"150","q":"Anh (Chị) cho biết đâu là nội dung biện pháp thứ 4 trong phòng chống vi phạm pháp luật trên không gian mạng?","opts":["Giáo dục nâng cao nhận thức về bảo vệ chủ quyền quốc gia, các lợi ích và sự nguy hại đến từ không gian mạng.","Tuyên truyền, phổ biến, giáo dục các quy định của pháp luật về quản lý không gian mạng.","Bồi dưỡng kỹ năng nhận diện các âm mưu, thủ đoạn tấn công mạng và các hình thái phát sinh trên không gian mạng.","Nâng cao ý thức phòng, tránh, tự vệ và sử dụng biện pháp kỹ thuật để khắc phục hậu quả trong trường hợp bị tấn công trên không gian mạng."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G5_151","num":"151","q":"Anh (Chị) cho biết trách nhiệm của sinh viên trong phòng chống vi phạm pháp luật trên không gian mạng?","opts":["Nhận thức đúng và quán triệt sâu sắc pháp luật Nhà nước về những vấn đề liên quan đến an ninh mạng.","Tích cực tuyên truyền, giáo dục nâng cao nhận thức, trách nhiệm cho mọi người về đấu tranh phòng, chống trên không gian mạng.","Chủ động phát hiện và giải quyết tốt những vấn đề nảy sinh liên quan đến an ninh mạng; Kiên quyết, chủ động trong phát hiện, ngăn chặn, đấu tranh phòng chống vi phạm pháp luật trên không gian mạng.","Cả 3 đều đúng."],"ans":3,"note":"","lockOpts":true}]},{"title":"Chuyên đề 6: AN NINH PHI TRUYỀN THỐNG VÀ BẢO VỆ CHỦ QUYỀN VÙNG ĐẤT TÂY NAM BỘ (Câu 152 – 203)","questions":[{"uid":"HP2_G6_152","num":"152","q":"Anh (Chị) cho biết thế nào là an ninh phi truyền thống?","opts":["Là an ninh có ảnh hưởng đến mọi mặt của một quốc gia dân tộc.","Là an ninh gây nên sự khủng hoảng toàn diện của đời sống xã hội.","Là an ninh do các thế lực thù địch trong và ngoài nước tạo ra.","Là an ninh do những yếu tố phi chính trị, phi quân sự gây ra."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G6_153","num":"153","q":"An ninh phi truyền thống có thể hiểu là một loại hình?","opts":["An toàn xuyên quốc gia.","An ninh trong quốc gia.","An ninh xuyên quốc gia.","An toàn trong hội nhập."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G6_154","num":"154","q":"Anh (Chị) cho biết an ninh phi truyền thống xuất hiện từ khi nào?","opts":["Sau chiến tranh thế giới thứ nhất.","Sau chiến tranh thế giới thứ hai.","Sau chiến tranh giải phóng dân tộc ở Việt Nam năm 1975.","Xuất hiện trong vài thập niên gần đây."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G6_155","num":"155","q":"Một trong các bối cảnh nảy sinh của an ninh phi truyền thống?","opts":["Khoa học và công nghệ phát triển.","Khoa học và công nghệ chưa phát triển.","Khoa học và công nghệ phát triển ở một số quốc gia phát triển.","Khoa học và công nghệ phát triển ở các nước tư bản."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_156","num":"156","q":"Một trong các đặc điểm của an ninh phi truyền thống?","opts":["Các mối đe dọa an ninh phi truyền thống gồm hai loại là có bạo lực và phi bạo lực.","Các mối đe dọa an ninh phi truyền thống chỉ có bạo lực.","Các mối đe dọa an ninh phi truyền thống chỉ có phi bạo lực.","Các mối đe dọa an ninh phi truyền thống không hình thành bạo lực và phi bạo lực."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_157","num":"157","q":"Một trong các đặc điểm của an ninh phi truyền thống?","opts":["Các mối đe dọa an ninh phi truyền thống có quan hệ, tác động, ảnh hưởng lẫn nhau với các mối đe dọa an ninh truyền thống.","Các mối đe dọa an ninh phi truyền thống có quan hệ, tác động, ảnh hưởng lẫn nhau với các mối đe dọa an ninh khu vực.","Các mối đe dọa an ninh phi truyền thống có quan hệ, tác động, ảnh hưởng lẫn nhau với các mối đe dọa an ninh quốc tế.","Các mối đe dọa an ninh phi truyền thống có quan hệ, tác động, ảnh hưởng lẫn nhau với các mối đe dọa an ninh, quốc phòng."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_158","num":"158","q":"Mối quan hệ giữa an ninh truyền thống và an ninh phi truyền thống là gì?","opts":["An ninh truyền thống có thể chuyển hóa thành an ninh phi truyền thống.","An ninh phi truyền thống có thể chuyển hóa thành an ninh truyền thống.","An ninh truyền thống và an ninh phi truyền thống có thể chuyển hóa lẫn nhau.","An ninh truyền thống và an ninh phi truyền thống không thể chuyển hóa lẫn nhau."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G6_159","num":"159","q":"Anh (Chị) cho biết văn kiện Đại hội lần thứ mấy của Đảng đưa ra khái niệm an ninh phi truyền thống?","opts":["Văn kiện Đại hội lần thứ X của Đảng.","Văn kiện Đại hội lần thứ XI của Đảng.","Văn kiện Đại hội lần thứ XII của Đảng.","Văn kiện Đại hội lần thứ XIII của Đảng."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G6_160","num":"160","q":"Anh (Chị) cho biết an ninh phi truyền thống đe dọa đến ai?","opts":["Đe dọa trực tiếp đến sinh mệnh và đời sống của công dân của các nước trên thế giới.","Đe dọa đến tổ chức nhân quyền thế giới.","Đe dọa đến tổ chức phi chính phủ.","Đe dọa đến tổ chức văn hóa, khoa học, giáo dục của Liên Hiệp Quốc."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_161","num":"161","q":"Anh (Chị) cho biết một trong những nội dung của an ninh phi truyền thống là gì?","opts":["Phân hóa giàu nghèo ngày càng gia tăng.","Xuất hiện các loại tệ nạn và tội phạm xã hội.","Gây ra những cuộc khủng hoảng kinh tế - xã hội.","Cạn kiệt tài nguyên, ô nhiễm môi trường."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G6_162","num":"162","q":"Anh (Chị) cho biết đâu không phải là vấn đề được đề cập trong an ninh phi truyền thống?","opts":["Chiến tranh công nghệ cao.","Biến đổi khí hậu, thảm họa thiên tai.","Cạn kiệt tài nguyên.","Ô nhiễm môi trường, dịch bệnh."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_163","num":"163","q":"Anh (Chị) cho biết quá trình toàn cầu hóa quốc tế ảnh hưởng đến an ninh phi truyền thống như thế nào?","opts":["Ngày càng thu hẹp hơn.","Ngày càng kiểm soát tốt hơn.","Ngày càng phức tạp hơn.","Ngày càng đậm nét hơn."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G6_164","num":"164","q":"Anh (Chị) cho biết \"Tàn phá rừng diễn ra ở nhiều địa phương\" là mối đe dọa an ninh phi truyền thống nào?","opts":["Mối đe dọa từ an ninh kinh tế.","Mối đe dọa từ an ninh môi trường.","Mối đe dọa từ an ninh xã hội.","Mối đe dọa từ biến đổi khí hậu."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G6_165","num":"165","q":"Anh (Chị) cho biết để giải quyết các vấn đề của an ninh phi truyền thống là nhiệm vụ của ai?","opts":["Của các nước công nghiệp phát triển.","Của toàn cầu.","Của lực lượng gìn giữ hòa bình thế giới.","Các nước kém phát triển."],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G6_166","num":"166","q":"Anh (Chị) cho biết an ninh phi truyền thống được biểu hiện ở những phương diện nào?","opts":["Phương diện có tính chất bạo lực.","Phương diện có tính chất phi bạo lực.","Phương diện có tính chất bạo lực và phương diện có tính chất phi bạo lực.","Biểu hiện ở mọi mặt, mọi lĩnh vực của đời sống xã hội."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G6_167","num":"167","q":"Anh (Chị) cho biết đâu là ảnh hưởng của an ninh phi truyền thống ở Việt Nam?","opts":["Tác động đến độc lập, chủ quyền và an ninh quốc gia.","Tác động đến việc giữ gìn và phát huy bản sắc văn hóa dân tộc.","Ảnh hưởng đến thể chế chính trị.","Tất cả đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_168","num":"168","q":"Anh (Chị) cho biết những thách thức của an ninh phi truyền thống trong sự nghiệp xây dựng và bảo vệ Tổ quốc ở nước ta hiện nay là gì?","opts":["Làm suy giảm sức mạnh quốc phòng của đất nước.","Gây mất ổn định của quốc gia.","Tác động hình thành nguy cơ xung đột và chiến tranh.","Tất cả đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_169","num":"169","q":"Anh (Chị) cho biết thách thức của an ninh phi truyền thống đối với lĩnh vực quốc phòng, an ninh là gì?","opts":["Đe dọa đến an ninh chính trị đất nước.","Đe dọa trực tiếp đến quốc phòng, an ninh.","Cản trở đến quá trình xây dựng quân đội trong tình hình mới.","Cản trở đến xây dựng nền quốc phòng toàn dân."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_170","num":"170","q":"Anh (Chị) cho biết an ninh phi truyền thống thường đe dọa đến những quốc gia nào trên thế giới?","opts":["Các nước nghèo kém phát triển.","Các nước đang phát triển.","Các nước phát triển.","Tất cả các quốc gia."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_171","num":"171","q":"Anh (Chị) cho biết cơ quan chức năng đã đề ra mấy giải pháp đấu tranh, phòng ngừa và ứng phó các mối đe dọa an ninh phi truyền thống ở nước ta hiện nay?","opts":["3","4","5","6"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G6_172","num":"172","q":"Anh (Chị) cho biết để chủ động, tích cực phòng ngừa, ứng phó với các mối đe dọa an ninh phi truyền thống chúng ta phải làm gì?","opts":["Tích cực đầu tư phát triển bền vững, chăm lo bảo vệ môi trường...","Phân loại từng lĩnh vực an ninh phi truyền thống.","Hoàn thiện hệ thống thể chế quản trị an ninh phi truyền thống.","Tất cả đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_173","num":"173","q":"Anh (Chị) cho biết quá trình mở rộng và tăng cường hợp tác quốc tế trong phòng ngừa, kiểm soát và ứng phó với các mối đe dọa an ninh phi truyền thống chúng ta dựa trên cơ chế nào?","opts":["Đôi bên cùng có lợi.","Đôi bên cùng tồn tại.","Song phương, đa phương, đa dạng và linh hoạt.","Đôi bên cùng phát triển."],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G6_174","num":"174","q":"Một trong các giải pháp ứng phó với các mối đe dọa an ninh phi truyền thống ở Việt Nam là gì?","opts":["Huy động nguồn lực Nhà nước để ứng phó các mối đe dọa an ninh phi truyền thống.","Huy động nguồn lực xã hội hóa để ứng phó các mối đe dọa an ninh phi truyền thống.","Huy động nguồn lực nước ngoài để ứng phó các mối đe dọa an ninh phi truyền thống.","Huy động nguồn lực tài chính bằng nhiều kênh khác nhau ứng phó các mối đe dọa an ninh phi truyền thống."],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G6_175","num":"175","q":"Anh (Chị) cho biết ảnh hưởng của an ninh phi truyền thống đến môi trường sinh thái là gì?","opts":["Cạn kiệt tài nguyên, khan hiếm nguồn nước sạch.","Biến đổi khí hậu, nước biển dâng.","Ô nhiễm nguồn nước, ô nhiễm không khí...","Tất cả đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_176","num":"176","q":"Một trong các giải pháp ứng phó với các mối đe dọa an ninh phi truyền thống ở Việt Nam là gì?","opts":["Nâng cao nhận thức của cả hệ thống chính trị và của toàn dân về các mối đe dọa an ninh phi truyền thống.","Nâng cao nhận thức của cả hệ thống chính trị về các mối đe dọa an ninh phi truyền thống và an ninh truyền thống.","Nâng cao nhận thức của cả hệ thống chính trị về các mối đe dọa an ninh phi truyền thống.","Nâng cao nhận thức của toàn quân về các mối đe dọa an ninh phi truyền thống."],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_177","num":"177","q":"Anh (chị) cho biết Vùng đất Tây Nam Bộ (Miền Tây Nam Bộ) có vị trí chiến lược quan trọng về những mặt nào?","opts":["Kinh tế, quốc phòng, an ninh và đối ngoại","Chính trị, kinh tế","Quốc phòng, an ninh và đối ngoại","Chính trị, kinh tế, quốc phòng, an ninh và đối ngoại"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G6_178","num":"178","q":"Anh (chị) cho biết Vùng đất Tây Nam Bộ hiện nay có bao nhiêu tỉnh, thành phố?","opts":["11 tỉnh và 2 thành phố","12 tỉnh và 1 thành phố","13 tỉnh và 2 thành phố","14 tỉnh và 1 thành phố"],"ans":1,"note":"[Lưu ý: Giữ nguyên theo mốc hành chính của đề gốc]","lockOpts":false},{"uid":"HP2_G6_179","num":"179","q":"Anh (chị) cho biết những tỉnh nào của vùng đất Tây Nam Bộ có đường biên giới giáp với Vương quốc Campuchia?","opts":["Long An, Đồng Tháp, An Giang","Long An, Đồng Tháp, An Giang, Kiên Giang","Đồng Tháp, An Giang, Kiên Giang, Hậu Giang","Long An, Đồng Tháp, An Giang, Trà Vinh"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G6_180","num":"180","q":"Anh (chị) cho biết Tây Nam Bộ có bao nhiêu kilômét đường biên giới chung với Vương quốc Campuchia?","opts":["409 km","544 km","565 km","403 km"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_181","num":"181","q":"Anh (chị) cho biết trước khi trở thành lãnh thổ của Việt Nam, vùng đất Tây Nam Bộ do vương quốc nào quản lý?","opts":["Vương quốc Phù Nam","Vương quốc Campuchia","Vương quốc Chân Lạp","Vương quốc Mã Lai"],"ans":0,"note":"[Lưu ý: Giữ nguyên theo đáp án đề gốc]","lockOpts":false},{"uid":"HP2_G6_182","num":"182","q":"Anh (chị) cho biết nền văn hóa nào là đặc trưng của Vương quốc Phù Nam?","opts":["Văn hóa Ăng Co","Văn hóa Óc Eo","Văn hóa Sa Huỳnh","Văn hóa Đông Sơn"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G6_183","num":"183","q":"Anh (chị) cho biết vì sao gần 10 thế kỷ (từ thế kỷ VII – XVI) vùng đất Tây Nam Bộ là vùng đất hoang sơ, chưa có sự quản lý của nước Chân Lạp?","opts":["Vì đây là vùng đất hoang sơ chưa có điều kiện khai thác","Vì không có hiệu quả kinh tế","Vì đây là vùng đất còn ngập nước, ngập thú dữ nhiều, trình độ sản xuất còn thấp kém, manh mún, lại đối phó với quân Xiêm ở phía Tây","Tất cả đều sai"],"ans":2,"note":"","lockOpts":true},{"uid":"HP2_G6_184","num":"184","q":"Anh (chị) cho biết Vương quốc Phù Nam và nước Chân Lạp có nền văn hóa như thế nào?","opts":["Giống nhau","Khác nhau","Đồng nhất một phần","Tất cả đều đúng"],"ans":1,"note":"","lockOpts":true},{"uid":"HP2_G6_185","num":"185","q":"Anh (chị) cho biết Nguyễn Hữu Cảnh có công gì đối với vùng đất Nam Bộ nói chung và Tây Nam Bộ nói riêng?","opts":["Thiết lập đơn vị hành chính, lập thôn, xã; đặt chức giám quân, cai bộ và kỷ lục để cai trị.","Chỉ huy mọi người khai hoang","Thực hiện giao thương với các nước","Cho lập sổ địa bạ"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_186","num":"186","q":"Anh (chị) cho biết đến năm bao nhiêu thì việc xác lập chủ quyền lãnh thổ của Việt Nam đối với vùng đất Tây Nam Bộ được hoàn thành?","opts":["Năm 1757","Năm 1758","Năm 1759","Năm 1760"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G6_187","num":"187","q":"Anh (chị) cho biết từ khi Đảng Cộng sản Việt Nam ra đời, dưới sự lãnh đạo của Đảng thì vùng đất Tây Nam Bộ như thế nào?","opts":["Ngày càng phát triển","Ngày càng hưng thịnh","Ngày càng thắng lợi","Ngày càng sung túc"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G6_188","num":"188","q":"Anh (chị) cho biết người nào có công lớn nhất trong quá trình chinh phục vùng đất Tây Nam Bộ?","opts":["Người Khơme","Người Việt","Người Chăm","Người Hoa"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G6_189","num":"189","q":"Anh (chị) cho biết những cơ sở pháp lý nào khẳng định chủ quyền của Việt Nam đối với vùng đất Tây Nam Bộ?","opts":["Hiệp ước giữa An Nam - Xiêm - Cao Miên ký tháng 12 năm 1845","Hiệp ước Việt - Xiêm ký năm 1847","Hiệp ước Xiêm - Cao Miên ký năm 1863...","Tất cả đều đúng"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_190","num":"190","q":"Anh (chị) cho biết có bao nhiêu tổ chức hoạt động chống phá chủ quyền của Việt Nam đối với vùng đất Tây Nam Bộ?","opts":["3","4","5","6"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G6_191","num":"191","q":"Anh (chị) cho biết nội dung cơ bản trong âm mưu, thủ đoạn chống phá chủ quyền của Việt Nam đối với vùng đất Tây Nam Bộ của các thế lực thù địch là gì?","opts":["Đòi chủ quyền cho tộc người Khơme ở vùng đất Tây Nam Bộ.","Tạo tâm lý hoang mang cho các dân tộc đang sinh sống ở đây.","Gây khó khăn cho Việt Nam trong quá trình hội nhập quốc tế.","Tất cả đều đúng"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_192","num":"192","q":"Anh (chị) cho biết quan điểm của Đảng và Nhà nước ta về chủ quyền của Việt Nam đối với vùng đất Tây Nam Bộ?","opts":["Kiên quyết đấu tranh làm thất bại âm mưu, thủ đoạn của các thế lực thù địch, cơ hội, phản động nhằm kích động ly khai dân tộc...","Bảo vệ vững chắc độc lập, chủ quyền, toàn vẹn lãnh thổ của Tổ quốc. Trong đó có vùng đất Tây Nam Bộ.","Giữ vững môi trường hòa bình, ổn định để phát triển đất nước.","Tất cả đều đúng"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_193","num":"193","q":"Anh (chị) cho biết trách nhiệm của bản thân đối với vùng đất Tây Nam Bộ là gì?","opts":["Tin tưởng tuyệt đối vào quan điểm của Đảng và Nhà nước ta trong giải quyết vấn đề chủ quyền của Việt Nam đối với vùng đất Tây Nam Bộ là hoàn toàn đúng đắn, có cơ sở khoa học.","Tuyên truyền, giáo dục cho bạn bè, người thân và nhân dân ở địa phương nhận thức sâu sắc vùng đất Tây Nam Bộ là của Việt Nam.","Đề cao cảnh giác, kiên quyết phản bác những luận điệu xuyên tạc của các thế lực thù địch về chủ quyền của Việt Nam đối với vùng đất Tây Nam Bộ.","Tất cả đều đúng"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_194","num":"194","q":"Anh (chị) cho biết chúa Nguyễn Phúc Nguyên chính thức yêu cầu triều đình Chân Lạp để cho dân Việt mở rộng địa bàn khai phá trên những vùng đất thưa dân và dễ quản lý vào năm nào sau đây?","opts":["1634","1623","1721","1624"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G6_195","num":"195","q":"Anh (chị) ai đã được Triều đình nhà Nguyễn giao nhiệm vụ chỉ huy đào kênh Thoại Hà và kênh Vĩnh Tế?","opts":["Nguyễn Hữu Cảnh","Nguyễn Văn Thoại","Nguyễn Phúc Chu","Nguyễn Phúc Khoát"],"ans":1,"note":"","lockOpts":false},{"uid":"HP2_G6_196","num":"196","q":"Anh (chị) cho biết từ năm 1732 đến năm 1759 các đời vua Chân Lạp đã nhiều lần tự nguyện cắt đất trao cho chúa Nguyễn vì lý do gì sau đây?","opts":["Chúa Nguyễn đòi hỏi phải chia đất","Chúa Nguyễn đem quân đánh chiếm","Các đời vua Chân Lạp bán đất cho chúa Nguyễn","Do tình hình nội bộ phức tạp, các đời vua Chân Lạp đã nhiều lần tự nguyện cắt đất trao cho chúa Nguyễn để đền ơn dẹp loạn, cứu giúp lúc hoạn nạn"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G6_197","num":"197","q":"Anh (chị) cho biết nhà nước Phù Nam từng tồn tại ở khu vực hạ lưu và châu thổ sông Mê Kông trong khoảng thế kỷ nào?","opts":["Giai đoạn từ thế kỷ II đến thế kỷ VII","Giai đoạn từ thế kỷ III đến thế kỷ VII","Giai đoạn từ thế kỷ I đến thế kỷ VII","Giai đoạn từ thế kỷ I đến thế kỷ VIII"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G6_198","num":"198","q":"Anh (chị) hãy cho biết vùng đất Tây Nam Bộ có đường bờ biển dài bao nhiêu kilômét?","opts":["723","733","743","753"],"ans":2,"note":"","lockOpts":false},{"uid":"HP2_G6_199","num":"199","q":"Anh (chị) hãy cho biết Vương quốc Phù Nam bị Vương quốc Chân Lạp thôn tính và thuộc về Vương quốc Chân Lạp trong khoảng thời gian nào?","opts":["Từ thế kỷ VI đến thế kỷ XVI","Từ thế kỷ VII đến thế kỷ XV","Từ thế kỷ VIII đến thế kỷ XVI","Từ thế kỷ VII đến thế kỷ XVI"],"ans":3,"note":"","lockOpts":false},{"uid":"HP2_G6_200","num":"200","q":"Anh (chị) hãy cho biết cơ sở lịch sử để khẳng định chủ quyền của Việt Nam đối với vùng đất Tây Nam Bộ?","opts":["Căn cứ ghi chép Thư tịch cổ Trung Quốc","Từ thế kỷ XVI, chủ quyền thực tế của Việt Nam đối với vùng đất TNB được xác lập.","Căn cứ kết quả khảo cổ học xác định di chỉ về mặt văn hóa và Lịch sử hình thành cộng đồng cư dân trên vùng đất Tây Nam Bộ","Cả ba đáp án trên đều đúng"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_201","num":"201","q":"Anh (chị) hãy cho biết chủ quyền thực tế của Việt Nam đối với vùng đất Tây Nam Bộ được xác lập thời gian nào?","opts":["Từ thế kỷ XVI","Từ thế kỷ XIX","Từ thế kỷ XVII","Từ thế kỷ XVIII"],"ans":0,"note":"","lockOpts":false},{"uid":"HP2_G6_202","num":"202","q":"Anh (chị) hãy cho biết sinh viên có trách nhiệm như thế nào trong đấu tranh làm thất bại âm mưu, thủ đoạn của các thế lực thù địch chống phá chủ quyền của Việt Nam đối với vùng đất Tây Nam Bộ?","opts":["Nhận thức sâu sắc những nội dung cơ bản chủ quyền của Việt Nam đối với vùng đất Tây Nam Bộ.","Tuyên truyền, giáo dục cho bạn bè, người thân và nhân dân ở địa phương nhận thức sâu sắc vùng đất Tây Nam Bộ là của Việt Nam.","Thực hiện đoàn kết các dân tộc anh em, chống phân biệt, kỳ thị với bà con dân tộc thiểu số, nhất là đồng bào dân tộc Khơme ở vùng đất Tây Nam Bộ.","Tất cả các ý trên đều đúng"],"ans":3,"note":"","lockOpts":true},{"uid":"HP2_G6_203","num":"203","q":"Anh (chị) hãy cho biết đâu là tiềm năng, thế mạnh của vùng đất Tây Nam Bộ?","opts":["Tiềm năng, thế mạnh về phát triển nông nghiệp.","Tiềm năng, thế mạnh về đánh bắt và nuôi trồng thủy, hải sản.","Tiềm năng, thế mạnh về phát triển công nghiệp nặng.","Cả ý A và ý B đều đúng."],"ans":3,"note":"","lockOpts":true}]}]}]</script>
+  <script>
+    const QUIZ_DATA = JSON.parse(document.getElementById('quizDataScript').textContent);
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEY = 'gdqpan_hp2_progress_v1';
+
+    // Flatten all questions with metadata
+    const ALL_QUESTIONS = [];
+    const ALL_GROUPS = [];
+    QUIZ_DATA.forEach((part, pIdx) => {
+      part.groups.forEach((grp, gIdx) => {
+        const gKey = `${part.id}_g${gIdx}`;
+        ALL_GROUPS.push({ key: gKey, partId: part.id, partName: part.name, title: grp.title, count: grp.questions.length });
+        grp.questions.forEach(q => {
+          ALL_QUESTIONS.push({
+            ...q,
+            partId: part.id,
+            partName: part.shortName,
+            groupKey: gKey,
+            groupTitle: grp.title
+          });
+        });
+      });
+    });
+
+    // Persistent progress
+    let progress = loadProgress();
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            mastered: new Set(parsed.mastered || []),
+            wrong: new Set(parsed.wrong || []),
+            flagged: new Set(parsed.flagged || []),
+            theme: parsed.theme || 'light'
+          };
+        }
+      } catch (e) {}
+      return { mastered: new Set(), wrong: new Set(), flagged: new Set(), theme: 'light' };
+    }
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mastered: Array.from(progress.mastered),
+          wrong: Array.from(progress.wrong),
+          flagged: Array.from(progress.flagged),
+          theme: progress.theme
+        }));
+      } catch (e) {}
+      updateHomeStats();
+    }
+
+    // State
+    let selectedGroups = new Set(ALL_GROUPS.map(g => g.key));
+    let bankShowAnswers = true;
+    let session = null;
+    let timerInterval = null;
+
+    // Theme
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', progress.theme);
+      document.getElementById('themeBtn').textContent = progress.theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+    }
+    function toggleTheme() {
+      progress.theme = progress.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveProgress();
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    async function copyToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(successMsg || 'Đã sao chép vào bộ nhớ tạm!');
+      } catch (err) {
+        const preview = document.getElementById('exportPreview');
+        if (preview) {
+          preview.value = text;
+          preview.select();
+        }
+        showToast('Không thể copy tự động — hãy bấm Ctrl+C trong ô văn bản.');
+      }
+    }
+
+    // Home UI setup (split 6 topics evenly into 2 columns of 3)
+    function renderTopicSelectors() {
+      const grid = document.getElementById('topicSelectorGrid');
+      grid.innerHTML = '';
+      const mid = Math.ceil(ALL_GROUPS.length / 2);
+      const halves = [
+        { label: 'Phần A: Chuyên đề 1 – 3', list: ALL_GROUPS.slice(0, mid) },
+        { label: 'Phần B: Chuyên đề 4 – 6', list: ALL_GROUPS.slice(mid) }
+      ];
+      halves.forEach(col => {
+        const box = document.createElement('div');
+        const totalInCol = col.list.reduce((s, g) => s + g.count, 0);
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:var(--primary);">${escapeHtml(col.label)}</strong>
+            <span class="badge">${totalInCol} câu</span>
+          </div>
+          <div class="topic-list">
+            ${col.list.map(g => `
+              <div class="topic-item">
+                <label>
+                  <input type="checkbox" class="grp-chk" value="${g.key}" ${selectedGroups.has(g.key) ? 'checked' : ''} onchange="onGroupToggle('${g.key}', this.checked)" />
+                  <span>${escapeHtml(g.title)}</span>
+                </label>
+                <span class="badge">${g.count}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        grid.appendChild(box);
+      });
+      updateSelectedCount();
+    }
+
+    function onGroupToggle(key, checked) {
+      if (checked) selectedGroups.add(key);
+      else selectedGroups.delete(key);
+      updateSelectedCount();
+    }
+
+    function selectPreset(type) {
+      selectedGroups.clear();
+      if (type === 'all') ALL_GROUPS.forEach(g => selectedGroups.add(g.key));
+      else if (type === 'cd1_3') ALL_GROUPS.slice(0, 3).forEach(g => selectedGroups.add(g.key));
+      else if (type === 'cd4_6') ALL_GROUPS.slice(3).forEach(g => selectedGroups.add(g.key));
+      renderTopicSelectors();
+    }
+
+    function updateSelectedCount() {
+      const cnt = ALL_QUESTIONS.filter(q => selectedGroups.has(q.groupKey)).length;
+      document.getElementById('selectedCountLabel').textContent = cnt;
+    }
+
+    function updateHomeStats() {
+      document.getElementById('statTotal').textContent = ALL_QUESTIONS.length;
+      document.getElementById('statMastered').textContent = progress.mastered.size;
+      document.getElementById('statWrong').textContent = progress.wrong.size;
+      document.getElementById('statFlagged').textContent = progress.flagged.size;
+      document.getElementById('btnRetryWrong').textContent = `🔁 Ôn lại câu làm sai (${progress.wrong.size})`;
+      document.getElementById('btnRetryWrong').disabled = progress.wrong.size === 0;
+      document.getElementById('btnRetryFlagged').textContent = `★ Ôn câu đã đánh dấu (${progress.flagged.size})`;
+      document.getElementById('btnRetryFlagged').disabled = progress.flagged.size === 0;
+    }
+
+    function switchHomeTab(tabName) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+      document.getElementById('tabSetup').classList.toggle('hidden', tabName !== 'setup');
+      document.getElementById('tabBank').classList.toggle('hidden', tabName !== 'bank');
+      document.getElementById('tabExport').classList.toggle('hidden', tabName !== 'export');
+      if (tabName === 'bank') renderBank();
+    }
+
+    function populateBankFilter() {
+      const sel = document.getElementById('bankFilterPart');
+      sel.innerHTML = `<option value="all">Tất cả (203 câu)</option>
+        <option value="wrong">Chỉ các câu từng làm sai</option>
+        <option value="flagged">Chỉ các câu đã đánh dấu ★</option>
+        <optgroup label="Theo từng chuyên đề">
+          ${ALL_GROUPS.map(g => `<option value="${g.key}">${escapeHtml(g.title)} (${g.count})</option>`).join('')}
+        </optgroup>`;
+    }
+
+    function getFilteredBankQuestions() {
+      const kw = (document.getElementById('bankSearch').value || '').trim().toLowerCase();
+      const flt = document.getElementById('bankFilterPart').value;
+      return ALL_QUESTIONS.filter(q => {
+        if (flt === 'wrong' && !progress.wrong.has(q.uid)) return false;
+        if (flt === 'flagged' && !progress.flagged.has(q.uid)) return false;
+        if (flt !== 'all' && flt !== 'wrong' && flt !== 'flagged' && q.groupKey !== flt) return false;
+        if (kw) {
+          const hay = (q.q + ' ' + q.opts.join(' ') + ' ' + q.groupTitle + ' ' + q.num).toLowerCase();
+          return hay.includes(kw);
+        }
+        return true;
+      });
+    }
+
+    function renderBank() {
+      const list = getFilteredBankQuestions();
+      document.getElementById('bankCountInfo').textContent = `Đang hiển thị ${list.length} / ${ALL_QUESTIONS.length} câu hỏi.`;
+      const wrap = document.getElementById('bankList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card muted" style="text-align:center;">Không tìm thấy câu hỏi phù hợp.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map((q, i) => `
+        <div class="bank-item">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="q-topic-tag">${escapeHtml(q.partName)} • ${escapeHtml(q.groupTitle)}</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm" onclick="copySingleByUid('${q.uid}')">📋 Copy</button>
+              <button class="btn btn-sm" onclick="toggleFlagUid('${q.uid}', true)">${progress.flagged.has(q.uid) ? '★ Đã đánh dấu' : '☆ Đánh dấu'}</button>
+            </div>
+          </div>
+          <div style="font-weight:700; font-size:15.5px;">Câu ${escapeHtml(q.num)}: ${escapeHtml(q.q)}</div>
+          <ul class="bank-opts">
+            ${q.opts.map((o, idx) => `
+              <li class="bank-opt ${bankShowAnswers && idx === q.ans ? 'is-ans' : ''}">
+                <strong>${LETTERS[idx]}.</strong> ${escapeHtml(o)}
+              </li>
+            `).join('')}
+          </ul>
+          ${bankShowAnswers && q.note ? `<div class="note-box" style="margin-top:8px;">${escapeHtml(q.note)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function toggleBankAnswers() {
+      bankShowAnswers = !bankShowAnswers;
+      document.getElementById('btnToggleBankAns').textContent = bankShowAnswers ? '👁️ Đang hiện đáp án' : '🙈 Đang ẩn đáp án';
+      renderBank();
+    }
+
+    function formatQuestionPlain(q, includeAns = true) {
+      let out = `Câu ${q.num}: ${q.q}\n`;
+      q.opts.forEach((o, i) => { out += `${LETTERS[i]}. ${o}\n`; });
+      if (includeAns) {
+        out += `=> Đáp án đúng: ${LETTERS[q.ans]}. ${q.opts[q.ans]}`;
+        if (q.note) out += ` ${q.note}`;
+        out += '\n';
+      }
+      return out;
+    }
+
+    function copySingleByUid(uid) {
+      const q = ALL_QUESTIONS.find(x => x.uid === uid);
+      if (q) copyToClipboard(formatQuestionPlain(q, bankShowAnswers), `Đã sao chép Câu ${q.num}!`);
+    }
+
+    function copyFilteredBank() {
+      const list = getFilteredBankQuestions();
+      if (!list.length) return showToast('Không có câu hỏi nào để sao chép.');
+      const txt = list.map(q => formatQuestionPlain(q, bankShowAnswers)).join('\n');
+      copyToClipboard(txt, `Đã sao chép ${list.length} câu hỏi!`);
+    }
+
+    function toggleFlagUid(uid, rerenderBank = false) {
+      if (progress.flagged.has(uid)) progress.flagged.delete(uid);
+      else progress.flagged.add(uid);
+      saveProgress();
+      if (rerenderBank) renderBank();
+    }
+
+    // Quiz Engine
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareQuizItems(rawList, shuffleQ, shuffleOpt) {
+      const ordered = shuffleQ ? shuffle(rawList) : rawList.slice();
+      return ordered.map(q => {
+        let optOrder = [0, 1, 2, 3];
+        if (shuffleOpt && !q.lockOpts) {
+          optOrder = shuffle(optOrder);
+        }
+        return {
+          ...q,
+          displayOpts: optOrder.map(idx => q.opts[idx]),
+          displayAns: optOrder.indexOf(q.ans),
+          userChoice: null
+        };
+      });
+    }
+
+    function startQuizFromSelection() {
+      const pool = ALL_QUESTIONS.filter(q => selectedGroups.has(q.groupKey));
+      if (!pool.length) {
+        showToast('Vui lòng chọn ít nhất 1 chuyên đề câu hỏi!');
+        return;
+      }
+      const mode = document.getElementById('modeSelect').value;
+      const countVal = document.getElementById('countSelect').value;
+      const minutes = parseInt(document.getElementById('timeSelect').value, 10) || 0;
+      const shuffleQ = document.getElementById('chkShuffleQ').checked;
+      const shuffleOpt = document.getElementById('chkShuffleOpt').checked;
+
+      let items = prepareQuizItems(pool, shuffleQ || countVal !== 'all', shuffleOpt);
+      if (countVal !== 'all') {
+        const n = Math.min(parseInt(countVal, 10), items.length);
+        items = items.slice(0, n);
+      }
+      launchSession({
+        title: mode === 'exam' ? 'Thi thử trắc nghiệm' : 'Ôn tập trắc nghiệm',
+        mode,
+        items,
+        timeLimitSec: mode === 'exam' ? minutes * 60 : 0
+      });
+    }
+
+    function startSpecialQuiz(kind) {
+      const set = kind === 'wrong' ? progress.wrong : progress.flagged;
+      const pool = ALL_QUESTIONS.filter(q => set.has(q.uid));
+      if (!pool.length) return showToast('Danh sách đang trống!');
+      const shuffleOpt = document.getElementById('chkShuffleOpt').checked;
+      launchSession({
+        title: kind === 'wrong' ? 'Ôn lại các câu làm sai' : 'Ôn các câu đã đánh dấu ★',
+        mode: 'practice',
+        items: prepareQuizItems(pool, true, shuffleOpt),
+        timeLimitSec: 0
+      });
+    }
+
+    function launchSession(cfg) {
+      clearInterval(timerInterval);
+      session = {
+        ...cfg,
+        idx: 0,
+        submitted: false,
+        startedAt: Date.now(),
+        remainingSec: cfg.timeLimitSec
+      };
+      document.getElementById('viewHome').classList.add('hidden');
+      document.getElementById('viewResult').classList.add('hidden');
+      document.getElementById('viewQuiz').classList.remove('hidden');
+      document.getElementById('quizTitleLabel').textContent = session.title;
+
+      const timerEl = document.getElementById('timerPill');
+      if (session.timeLimitSec > 0) {
+        timerEl.classList.remove('hidden', 'low');
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          session.remainingSec--;
+          updateTimerUI();
+          if (session.remainingSec <= 0) {
+            clearInterval(timerInterval);
+            showToast('Hết giờ làm bài! Hệ thống tự động nộp bài.');
+            finishQuiz();
+          }
+        }, 1000);
+      } else {
+        timerEl.classList.add('hidden');
+      }
+      renderQuestion();
+      renderNavGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('timerPill');
+      const s = Math.max(0, session.remainingSec);
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      el.textContent = `⏱️ ${mm}:${ss}`;
+      el.classList.toggle('low', s <= 120);
+    }
+
+    function renderQuestion() {
+      const item = session.items[session.idx];
+      document.getElementById('quizProgressLabel').textContent = `Câu ${session.idx + 1} / ${session.items.length}`;
+      document.getElementById('qTopicTag').textContent = `${item.partName} • ${item.groupTitle}`;
+      document.getElementById('qOrigNum').textContent = `Câu gốc #${item.num}`;
+      document.getElementById('qText').textContent = `Câu ${session.idx + 1}: ${item.q}`;
+
+      const flagged = progress.flagged.has(item.uid);
+      document.getElementById('flagBtn').textContent = flagged ? '★ Đã đánh dấu' : '☆ Đánh dấu';
+
+      const reveal = (session.mode === 'practice' && item.userChoice !== null) || session.submitted;
+      const optWrap = document.getElementById('optionsList');
+      optWrap.innerHTML = '';
+
+      item.displayOpts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        if (reveal) {
+          if (i === item.displayAns) btn.classList.add('correct');
+          else if (i === item.userChoice) btn.classList.add('wrong');
+          btn.disabled = true;
+        } else if (i === item.userChoice) {
+          btn.classList.add('selected');
+        }
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${escapeHtml(optText)}</span>`;
+        btn.onclick = () => selectOption(i);
+        optWrap.appendChild(btn);
+      });
+
+      const noteBox = document.getElementById('qNoteBox');
+      if (reveal && item.note) {
+        noteBox.textContent = item.note;
+        noteBox.classList.remove('hidden');
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnPrev').disabled = session.idx === 0;
+      document.getElementById('btnNext').textContent = session.idx === session.items.length - 1 ? 'Nộp bài ✅' : 'Câu tiếp →';
+    }
+
+    function selectOption(optIdx) {
+      if (!session || session.submitted) return;
+      const item = session.items[session.idx];
+      if (session.mode === 'practice' && item.userChoice !== null) return;
+      item.userChoice = optIdx;
+
+      if (session.mode === 'practice') {
+        if (optIdx === item.displayAns) {
+          progress.mastered.add(item.uid);
+          progress.wrong.delete(item.uid);
+        } else {
+          progress.wrong.add(item.uid);
+        }
+        saveProgress();
+      }
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function stepQuestion(delta) {
+      if (!session) return;
+      if (delta > 0 && session.idx === session.items.length - 1) {
+        submitQuiz();
+        return;
+      }
+      const next = session.idx + delta;
+      if (next >= 0 && next < session.items.length) {
+        session.idx = next;
+        renderQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function jumpTo(i) {
+      session.idx = i;
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const answered = session.items.filter(x => x.userChoice !== null).length;
+      document.getElementById('answeredCountBadge').textContent = `${answered}/${session.items.length}`;
+      const grid = document.getElementById('navGrid');
+      grid.innerHTML = session.items.map((item, i) => {
+        const cls = ['nav-dot'];
+        if (i === session.idx) cls.push('current');
+        if (progress.flagged.has(item.uid)) cls.push('flagged');
+        if (item.userChoice !== null) {
+          if (session.mode === 'practice' || session.submitted) {
+            cls.push(item.userChoice === item.displayAns ? 'correct' : 'wrong');
+          } else {
+            cls.push('answered');
+          }
+        }
+        return `<button class="${cls.join(' ')}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function toggleFlagCurrent() {
+      if (!session) return;
+      const uid = session.items[session.idx].uid;
+      toggleFlagUid(uid, false);
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function copyCurrentQuestion() {
+      if (!session) return;
+      const item = session.items[session.idx];
+      const reveal = (session.mode === 'practice' && item.userChoice !== null) || session.submitted;
+      let txt = `Câu ${item.num}: ${item.q}\n`;
+      item.displayOpts.forEach((o, i) => { txt += `${LETTERS[i]}. ${o}\n`; });
+      if (reveal) {
+        txt += `=> Đáp án đúng: ${LETTERS[item.displayAns]}. ${item.displayOpts[item.displayAns]}`;
+        if (item.note) txt += ` ${item.note}`;
+      }
+      copyToClipboard(txt, 'Đã sao chép câu hỏi hiện tại!');
+    }
+
+    function submitQuiz() {
+      if (!session) return;
+      const unanswered = session.items.filter(x => x.userChoice === null).length;
+      if (unanswered > 0) {
+        if (!confirm(`Bạn còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài chứ?`)) return;
+      }
+      finishQuiz();
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      session.submitted = true;
+      let correctCount = 0;
+      session.items.forEach(item => {
+        if (item.userChoice === item.displayAns) {
+          correctCount++;
+          progress.mastered.add(item.uid);
+          progress.wrong.delete(item.uid);
+        } else {
+          progress.wrong.add(item.uid);
+        }
+      });
+      saveProgress();
+
+      const total = session.items.length;
+      const score10 = total ? ((correctCount / total) * 10).toFixed(2) : '0.00';
+      const elapsedSec = Math.round((Date.now() - session.startedAt) / 1000);
+      const em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+
+      document.getElementById('resScore10').textContent = score10;
+      document.getElementById('resHeading').textContent =
+        score10 >= 8 ? 'Xuất sắc! Rất chắc kiến thức!' :
+        score10 >= 5 ? 'Đạt yêu cầu! Tiếp tục ôn các câu sai nhé.' :
+        'Cần ôn tập thêm!';
+      document.getElementById('resDetail').textContent =
+        `Đúng ${correctCount} / ${total} câu (${Math.round(correctCount * 100 / total)}%) • Thời gian làm: ${em} phút ${es} giây`;
+
+      const wrongCount = total - correctCount;
+      document.getElementById('btnRetrySessionWrong').disabled = wrongCount === 0;
+      document.getElementById('btnRetrySessionWrong').textContent = `🔁 Làm lại ${wrongCount} câu sai trong bài này`;
+
+      document.getElementById('viewQuiz').classList.add('hidden');
+      document.getElementById('viewResult').classList.remove('hidden');
+      renderReview('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReview(filter) {
+      ['All', 'Wrong', 'Correct'].forEach(name => {
+        const btn = document.getElementById('revFilter' + name);
+        btn.classList.toggle('btn-primary', name.toLowerCase() === filter);
+      });
+      const list = session.items.filter(item => {
+        const ok = item.userChoice === item.displayAns;
+        if (filter === 'wrong') return !ok;
+        if (filter === 'correct') return ok;
+        return true;
+      });
+      const wrap = document.getElementById('reviewList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="muted" style="text-align:center; padding:16px;">Không có câu hỏi nào trong mục này.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(item => {
+        const idx = session.items.indexOf(item) + 1;
+        const ok = item.userChoice === item.displayAns;
+        return `
+          <div class="bank-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+              <span class="q-topic-tag">${escapeHtml(item.partName)} • ${escapeHtml(item.groupTitle)}</span>
+              <span class="badge ${ok ? 'badge-success' : 'badge-danger'}">
+                ${ok ? '✓ Đúng' : (item.userChoice === null ? '— Chưa làm' : '✕ Sai')}
+              </span>
+            </div>
+            <div style="font-weight:700; margin-bottom:8px;">Câu ${idx} (Gốc #${escapeHtml(item.num)}): ${escapeHtml(item.q)}</div>
+            <ul class="bank-opts">
+              ${item.displayOpts.map((o, oi) => {
+                let style = '';
+                if (oi === item.displayAns) style = 'background:var(--success-bg); border:1px solid var(--success-border); color:var(--success); font-weight:700;';
+                else if (oi === item.userChoice) style = 'background:var(--danger-bg); border:1px solid var(--danger-border); color:var(--danger); font-weight:700;';
+                return `<li class="bank-opt" style="${style}"><strong>${LETTERS[oi]}.</strong> ${escapeHtml(o)}</li>`;
+              }).join('')}
+            </ul>
+            ${item.note ? `<div class="note-box" style="margin-top:8px;">${escapeHtml(item.note)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retryWrongFromCurrent() {
+      const wrongs = session.items.filter(x => x.userChoice !== x.displayAns);
+      if (!wrongs.length) return;
+      const raw = wrongs.map(w => ALL_QUESTIONS.find(q => q.uid === w.uid)).filter(Boolean);
+      launchSession({
+        title: `Làm lại ${raw.length} câu sai`,
+        mode: 'practice',
+        items: prepareQuizItems(raw, true, true),
+        timeLimitSec: 0
+      });
+    }
+
+    function copySessionWrong() {
+      const wrongs = session.items.filter(x => x.userChoice !== x.displayAns);
+      if (!wrongs.length) return showToast('Bạn không làm sai câu nào!');
+      const txt = wrongs.map(item => {
+        let s = `Câu ${item.num}: ${item.q}\n`;
+        item.displayOpts.forEach((o, i) => { s += `${LETTERS[i]}. ${o}\n`; });
+        s += `=> Đáp án đúng: ${LETTERS[item.displayAns]}. ${item.displayOpts[item.displayAns]}\n`;
+        return s;
+      }).join('\n');
+      copyToClipboard(txt, `Đã sao chép ${wrongs.length} câu làm sai!`);
+    }
+
+    function confirmExitQuiz() {
+      if (session && !session.submitted) {
+        if (!confirm('Thoát ra trang chủ sẽ hủy phiên làm bài hiện tại. Bạn có chắc không?')) return;
+      }
+      goHome();
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      session = null;
+      document.getElementById('viewQuiz').classList.add('hidden');
+      document.getElementById('viewResult').classList.add('hidden');
+      document.getElementById('viewHome').classList.remove('hidden');
+      updateHomeStats();
+    }
+
+    function resetProgress() {
+      if (!confirm('Xóa toàn bộ thống kê câu đúng, câu sai và câu đã đánh dấu?')) return;
+      progress.mastered.clear();
+      progress.wrong.clear();
+      progress.flagged.clear();
+      saveProgress();
+      showToast('Đã đặt lại lịch sử học tập!');
+    }
+
+    // Export & Copy whole web (clean clone)
+    function getFullHtmlSource() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.removeAttribute('data-theme');
+      const showIds = ['viewHome', 'tabSetup'];
+      const hideIds = ['viewQuiz', 'viewResult', 'tabBank', 'tabExport', 'timerPill', 'qNoteBox'];
+      const clearIds = ['topicSelectorGrid', 'bankList', 'reviewList', 'navGrid', 'optionsList', 'bankFilterPart'];
+      showIds.forEach(id => { const el = clone.querySelector('#' + id); if (el) el.classList.remove('hidden'); });
+      hideIds.forEach(id => { const el = clone.querySelector('#' + id); if (el) el.classList.add('hidden'); });
+      clearIds.forEach(id => { const el = clone.querySelector('#' + id); if (el) el.innerHTML = ''; });
+      const ep = clone.querySelector('#exportPreview');
+      if (ep) ep.textContent = '';
+      const toast = clone.querySelector('#toast');
+      if (toast) { toast.classList.remove('show'); toast.textContent = ''; }
+      clone.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'setup'));
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+    function copyWholeWebCode() {
+      const src = getFullHtmlSource();
+      const box = document.getElementById('exportPreview');
+      if (box) box.value = src.slice(0, 6000) + '\n\n... [Đã sao chép trọn bộ ' + src.length.toLocaleString() + ' ký tự vào bộ nhớ tạm]';
+      copyToClipboard(src, 'Đã sao chép toàn bộ mã nguồn HTML trang web!');
+    }
+    function downloadSelfHtml() {
+      const blob = new Blob([getFullHtmlSource()], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'TracNghiem_GDQPAN_HocPhan2_203Cau_Fixed.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đang tải file HTML...');
+    }
+    function copyAllText(mode) {
+      const includeAns = mode === 'withAns';
+      const chunks = [];
+      QUIZ_DATA.forEach(part => {
+        chunks.push(`====================\n${part.name.toUpperCase()}\n====================\n`);
+        part.groups.forEach(g => {
+          chunks.push(`--- ${g.title} ---\n`);
+          g.questions.forEach(q => chunks.push(formatQuestionPlain(q, includeAns)));
+        });
+      });
+      const txt = chunks.join('\n');
+      document.getElementById('exportPreview').value = txt.slice(0, 8000) + '\n...';
+      copyToClipboard(txt, includeAns ? 'Đã sao chép toàn bộ 203 câu (kèm đáp án)!' : 'Đã sao chép toàn bộ 203 câu (chỉ đề)!');
+    }
+    function copyJsonData() {
+      const txt = JSON.stringify(QUIZ_DATA, null, 2);
+      document.getElementById('exportPreview').value = txt.slice(0, 8000) + '\n...';
+      copyToClipboard(txt, 'Đã sao chép dữ liệu JSON 203 câu!');
+    }
+
+    // Keyboard shortcuts during quiz
+    document.addEventListener('keydown', e => {
+      if (!session || session.submitted) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === '1' || k === 'a') selectOption(0);
+      else if (k === '2' || k === 'b') selectOption(1);
+      else if (k === '3' || k === 'c') selectOption(2);
+      else if (k === '4' || k === 'd') selectOption(3);
+      else if (e.key === 'ArrowRight') stepQuestion(1);
+      else if (e.key === 'ArrowLeft') stepQuestion(-1);
+      else if (k === 'f') toggleFlagCurrent();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Init
+    applyTheme();
+    renderTopicSelectors();
+    populateBankFilter();
+    updateHomeStats();
+  </script>
+</body>
+</html>
